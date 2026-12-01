@@ -12596,155 +12596,74 @@
           var pageTimer = 0;
           var SocketConnected = 0;
 
-          // param models
-          const TONEX_REVERB_SPRING_1 = 0;
-          const TONEX_REVERB_SPRING_2 = 1;
-          const TONEX_REVERB_SPRING_3 = 2;
-          const TONEX_REVERB_SPRING_4 = 3;
-          const TONEX_REVERB_ROOM = 4;
-          const TONEX_REVERB_PLATE = 5;
-
-          const TONEX_MODULATION_CHORUS = 0;
-          const TONEX_MODULATION_TREMOLO = 1;
-          const TONEX_MODULATION_PHASER = 2;
-          const TONEX_MODULATION_FLANGER = 3;
-          const TONEX_MODULATION_ROTARY = 4;
-
-          const TONEX_DELAY_DIGITAL = 0;
-          const TONEX_DELAY_TAPE = 1;
+          const GATE_BLOCK = 0;
+          const COMPRESSOR_BLOCK = 1;
+          const OVERDRIVE_BLOCK = 2;
+          const REVERB_BLOCK = 3;
+          const MODULATION_BLOCK = 4;
+          const DELAY_BLOCK = 5;
+          const AMPLIFIER_BLOCK = 6;
 
 
-          // Tonex params
-          // noise gate
-          const TONEX_PARAM_NOISE_GATE_POST = 0;
-          const TONEX_PARAM_NOISE_GATE_ENABLE = 1;
-          const TONEX_PARAM_NOISE_GATE_THRESHOLD = 2;
-          const TONEX_PARAM_NOISE_GATE_RELEASE = 3;
-          const TONEX_PARAM_NOISE_GATE_DEPTH = 4;
 
-          // Compressor
-          const TONEX_PARAM_COMP_POST = 5;
-          const TONEX_PARAM_COMP_ENABLE = 6;
-          const TONEX_PARAM_COMP_THRESHOLD = 7;
-          const TONEX_PARAM_COMP_MAKE_UP = 8;
-          const TONEX_PARAM_COMP_ATTACK = 9;
+          const PARAM_DELAY_ENABLE = 2
+          const PARAM_DELAY_DIGITAL_TIME = 5
+          const PARAM_DELAY_DIGITAL_FEEDBACK = 6
+          const PARAM_DELAY_DIGITAL_MIX = 8
 
-          // EQ
-          const TONEX_PARAM_EQ_POST = 10;
-          const TONEX_PARAM_EQ_BASS = 11;
-          const TONEX_PARAM_EQ_BASS_FREQ = 12;
-          const TONEX_PARAM_EQ_MID = 13;
-          const TONEX_PARAM_EQ_MIDQ = 14;
-          const TONEX_PARAM_EQ_MID_FREQ = 15;
-          const TONEX_PARAM_EQ_TREBLE = 16;
-          const TONEX_PARAM_EQ_TREBLE_FREQ = 17;
+          const PARAM_TUNER = 9
+          const GLOBAL_BPM = 10
 
-          //Model and VIR params      TONEX_PARAM_PRESENCE, TONEX_PARAM_DEPTH unknown!
-          const TONEX_PARAM_MODEL_AMP_ENABLE = 18;
-          const TONEX_PARAM_MODEL_SW1 = 19;
-          const TONEX_PARAM_MODEL_GAIN = 20;
-          const TONEX_PARAM_MODEL_VOLUME = 21;
-          const TONEX_PARAM_MODEX_MIX = 22;
-          const TONEX_PARAM_CABINET_UNKNOWN = 23;
-          const TONEX_PARAM_CABINET_TYPE = 24;
-          const TONEX_PARAM_VIR_CABINET_MODEL = 25;
-          const TONEX_PARAM_VIR_RESO = 26;
-          const TONEX_PARAM_VIR_MIC_1 = 27;
-          const TONEX_PARAM_VIR_MIC_1_X = 28;
-          const TONEX_PARAM_VIR_MIC_1_Z = 29;
-          const TONEX_PARAM_VIR_MIC_2 = 30;
-          const TONEX_PARAM_VIR_MIC_2_X = 31;
-          const TONEX_PARAM_VIR_MIC_2_Z = 32;
-          const TONEX_PARAM_VIR_BLEND = 33;
-          const TONEX_PARAM_MODEL_PRESENCE = 34;
-          const TONEX_PARAM_MODEL_DEPTH = 35;
+          const PARAM_NOISE_GATE_ENABLE = 14
+          const PARAM_NOISE_GATE_THRESHOLD = 15
+          const PARAM_NOISE_GATE_RELEASE = 16
 
-          // Reverb
-          const TONEX_PARAM_REVERB_POSITION = 36;
-          const TONEX_PARAM_REVERB_ENABLE = 37;
-          const TONEX_PARAM_REVERB_MODEL = 38;
-          const TONEX_PARAM_REVERB_SPRING1_TIME = 39
-          const TONEX_PARAM_REVERB_SPRING1_PREDELAY = 40;
-          const TONEX_PARAM_REVERB_SPRING1_COLOR = 41;
-          const TONEX_PARAM_REVERB_SPRING1_MIX = 42;
-          const TONEX_PARAM_REVERB_SPRING2_TIME = 43;
-          const TONEX_PARAM_REVERB_SPRING2_PREDELAY = 44;
-          const TONEX_PARAM_REVERB_SPRING2_COLOR = 45;
-          const TONEX_PARAM_REVERB_SPRING2_MIX = 46;
-          const TONEX_PARAM_REVERB_SPRING3_TIME = 47;
-          const TONEX_PARAM_REVERB_SPRING3_PREDELAY = 48;
-          const TONEX_PARAM_REVERB_SPRING3_COLOR = 49;
-          const TONEX_PARAM_REVERB_SPRING3_MIX = 50;
-          const TONEX_PARAM_REVERB_SPRING4_TIME = 51;
-          const TONEX_PARAM_REVERB_SPRING4_PREDELAY = 52;
-          const TONEX_PARAM_REVERB_SPRING4_COLOR = 53;
-          const TONEX_PARAM_REVERB_SPRING4_MIX = 54;
-          const TONEX_PARAM_REVERB_ROOM_TIME = 55;
-          const TONEX_PARAM_REVERB_ROOM_PREDELAY = 56;
-          const TONEX_PARAM_REVERB_ROOM_COLOR = 57;
-          const TONEX_PARAM_REVERB_ROOM_MIX = 58;
-          const TONEX_PARAM_REVERB_PLATE_TIME = 59;
-          const TONEX_PARAM_REVERB_PLATE_PREDELAY = 60;
-          const TONEX_PARAM_REVERB_PLATE_COLOR = 61;
-          const TONEX_PARAM_REVERB_PLATE_MIX = 62;
+          const PARAM_COMP_RATIO = 17
+          const PARAM_COMP_ENABLE = 18
+          const PARAM_COMP_THRESHOLD = 19
+          const PARAM_COMP_MAKE_UP = 20
+          const PARAM_COMP_ATTACK = 21
+          const PARAM_COMP_RELEASE = 22
 
-          // Modulation
-          const TONEX_PARAM_MODULATION_POST = 63;
-          const TONEX_PARAM_MODULATION_ENABLE = 64;
-          const TONEX_PARAM_MODULATION_MODEL = 65;
-          const TONEX_PARAM_MODULATION_CHORUS_SYNC = 66;
-          const TONEX_PARAM_MODULATION_CHORUS_TS = 67;
-          const TONEX_PARAM_MODULATION_CHORUS_RATE = 68;
-          const TONEX_PARAM_MODULATION_CHORUS_DEPTH = 69;
-          const TONEX_PARAM_MODULATION_CHORUS_LEVEL = 70;
-          const TONEX_PARAM_MODULATION_TREMOLO_SYNC = 71;
-          const TONEX_PARAM_MODULATION_TREMOLO_TS = 72;
-          const TONEX_PARAM_MODULATION_TREMOLO_RATE = 73;
-          const TONEX_PARAM_MODULATION_TREMOLO_SHAPE = 74;
-          const TONEX_PARAM_MODULATION_TREMOLO_SPREAD = 75;
-          const TONEX_PARAM_MODULATION_TREMOLO_LEVEL = 76;
-          const TONEX_PARAM_MODULATION_PHASER_SYNC = 77;
-          const TONEX_PARAM_MODULATION_PHASER_TS = 78;
-          const TONEX_PARAM_MODULATION_PHASER_RATE = 79;
-          const TONEX_PARAM_MODULATION_PHASER_DEPTH = 80;
-          const TONEX_PARAM_MODULATION_PHASER_LEVEL = 81;
-          const TONEX_PARAM_MODULATION_FLANGER_SYNC = 82;
-          const TONEX_PARAM_MODULATION_FLANGER_TS = 83;
-          const TONEX_PARAM_MODULATION_FLANGER_RATE = 84;
-          const TONEX_PARAM_MODULATION_FLANGER_DEPTH = 85;
-          const TONEX_PARAM_MODULATION_FLANGER_FEEDBACK = 86;
-          const TONEX_PARAM_MODULATION_FLANGER_LEVEL = 87;
-          const TONEX_PARAM_MODULATION_ROTARY_SYNC = 88;
-          const TONEX_PARAM_MODULATION_ROTARY_TS = 89;
-          const TONEX_PARAM_MODULATION_ROTARY_SPEED = 90;
-          const TONEX_PARAM_MODULATION_ROTARY_RADIUS = 91;
-          const TONEX_PARAM_MODULATION_ROTARY_SPREAD = 92;
-          const TONEX_PARAM_MODULATION_ROTARY_LEVEL = 93;
+          const PARAM_AMP_BASS = 23
+          const PARAM_AMP_MID = 25
+          const PARAM_AMP_TREBLE = 28
 
-          // Delay
-          const TONEX_PARAM_DELAY_POST = 94;
-          const TONEX_PARAM_DELAY_ENABLE = 95;
-          const TONEX_PARAM_DELAY_MODEL = 96;
-          const TONEX_PARAM_DELAY_DIGITAL_SYNC = 97;
-          const TONEX_PARAM_DELAY_DIGITAL_TS = 98;
-          const TONEX_PARAM_DELAY_DIGITAL_TIME = 99;
-          const TONEX_PARAM_DELAY_DIGITAL_FEEDBACK = 100;
-          const TONEX_PARAM_DELAY_DIGITAL_MODE = 101;
-          const TONEX_PARAM_DELAY_DIGITAL_MIX = 102;
-          const TONEX_PARAM_DELAY_TAPE_SYNC = 103;
-          const TONEX_PARAM_DELAY_TAPE_TS = 104;
-          const TONEX_PARAM_DELAY_TAPE_TIME = 105;
-          const TONEX_PARAM_DELAY_TAPE_FEEDBACK = 106;
-          const TONEX_PARAM_DELAY_TAPE_MODE = 107;
-          const TONEX_PARAM_DELAY_TAPE_MIX = 108;
-          const TONEX_PARAM_LAST = 109;           // last actual parameter
+          const PARAM_CHORUS_ENABLE = 32
+          const PARAM_CHORUS_MIX = 33
+          const PARAM_CHORUS_RATE = 35
+          const PARAM_CHORUS_DEPTH = 36
+          const PARAM_CHORUS_DELAY = 37
 
-          // globals
-          const TONEX_GLOBAL_BPM = 110;
-          const TONEX_GLOBAL_INPUT_TRIM = 111;
-          const TONEX_GLOBAL_CABSIM_BYPASS = 112;
-          const TONEX_GLOBAL_TEMPO_SOURCE = 113;
-          const TONEX_GLOBAL_TUNING_REFERENCE = 114;
+          const PARAM_OVERDRIVE_ENABLE = 40;
+          const PARAM_OVERDRIVE_DRIVE = 41;
+          const PARAM_OVERDRIVE_TONE = 42;
+          const PARAM_OVERDRIVE_LEVEL = 43;
+
+
+          const PARAM_REVERB_SPRING_DECAY = 59;
+          const PARAM_REVERB_SPRING_PREDELAY = 60;
+          const PARAM_REVERB_SPRING_DAMPING = 61;
+          const PARAM_REVERB_SPRING_MIX = 62;
+          const PARAM_REVERB_ENABLE = 63;
+          const PARAM_REVERB_OUTMODE = 64;
+
+          const PARAM_MODEL_GAIN = 102;
+          const PARAM_MODEL_VOLUME = 103;
+          const PARAM_MODEX_MIX = 104;
+          const PARAM_MODEL_INPUT = 105;
+          const PARAM_MODEL_DEPTH = 107;
+          const PARAM_VIR_RESO = 108;
+          const PARAM_VIR_MIC_1 = 109;
+          const PARAM_VIR_MIC_1_X = 110;
+          const PARAM_VIR_MIC_1_Z = 111;
+          const PARAM_VIR_MIC_2 = 112;
+          const PARAM_VIR_MIC_2_X = 113;
+          const PARAM_VIR_MIC_2_Z = 114;
+          const PARAM_VIR_BLEND = 115;
+          const PARAM_CABSIM_BYPASS = 117;          // globals
+          const GLOBAL_AMP_BYPASS = 118;
+          const GLOBAL_DSP_BYPASS = 119;
 
 
           // tap tempo
@@ -12806,7 +12725,7 @@
               }
               else {
                   // request sending of anything changed
-                  sendWS({ "CMD": "GETCHANGES" });
+                  //  sendWS({ "CMD": "GETCHANGES" });
 
                   if (modal._isShown) {
                       console.log('Connected');
@@ -12837,7 +12756,7 @@
               try {
                   // Apre il popup del browser per selezionare la porta COM dell'ESP32
                   port = await navigator.serial.requestPort();
-                  await port.open({ baudRate: 115200 }); // Assicurati che coincida con Serial.begin()
+                  await port.open({ baudRate: 19600 }); // Assicurati che coincida con Serial.begin()
 
                   // Prepara lo stream di scrittura
                   const textEncoder = new TextEncoderStream();
@@ -12861,6 +12780,8 @@
               SocketConnected = 1;
 
               // request config, params, and current preset
+              sendWS({ "CMD": "GETPROFILE" });
+              sendWS({ "CMD": "GETPROFILENAMES" });
               sendWS({ "CMD": "GETPRESET" });
               sendWS({ "CMD": "GETPRESETNAMES" });
               sendWS({ "CMD": "GETPARAMS" });
@@ -13001,734 +12922,269 @@
                           var max = data['PARAMS'][key]['Max'];
                           var value = data['PARAMS'][key]['Val'];
 
-                          switch (parseInt(key)) {
-                              case TONEX_PARAM_NOISE_GATE_POST:
-                                  configureParamSwitch("ng_post", value);
-                                  setParamData("ng_post", parseInt(key));
-                                  break;
+                          /*   {
+                                 "presets": [{
+                                     "name": "Silver Lining", "profile": "volum-herbert-1-v30", "amp": [20, 40, -30, 10, -10, 20], "ampOn": true,
+                                     "blocks": [{ "block": "gate", "enabled": true, "params": [-640, 150, 0, 0, 0] },
+                                     { "block": "compressor", "enabled": true, "params": [-180, 30, 15, 200, 30] },
+                                     { "block": "overdrive", "enabled": false, "params": [200, 4000, 0, 0, 0] },
+                                     { "block": "reverb", "enabled": true, "params": [0, 22, 1800, 40, 15] },
+                                     { "block": "modulation", "enabled": false, "params": [8, 40, 16, 45, 0] },
+                                     { "block": "delay", "enabled": false, "params": [400, 25, 10, 0, 0] }
+                                     ]
+                                 }]
+                             }*/
 
-                              case TONEX_PARAM_NOISE_GATE_ENABLE:
+                          switch (parseInt(key)) {
+
+                              case PARAM_NOISE_GATE_ENABLE:
                                   configureParamSwitch("ng_enable", value);
                                   setParamData("ng_enable", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_NOISE_GATE_THRESHOLD:
+                              case PARAM_NOISE_GATE_THRESHOLD:
                                   configureParamRange("ng_thresh", value, min, max);
                                   setParamData("ng_thresh", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_NOISE_GATE_RELEASE:
+                              case PARAM_NOISE_GATE_RELEASE:
                                   configureParamRange("ng_release", value, min, max);
                                   setParamData("ng_release", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_NOISE_GATE_DEPTH:
-                                  configureParamRange("ng_depth", value, min, max);
-                                  setParamData("ng_depth", parseInt(key));
-                                  break;
 
                               // Compressor
-                              case TONEX_PARAM_COMP_POST:
-                                  configureParamSwitch("cp_post", value);
-                                  setParamData("cp_post", parseInt(key));
-                                  break;
 
-                              case TONEX_PARAM_COMP_ENABLE:
+                              case PARAM_COMP_ENABLE:
                                   configureParamSwitch("cp_enable", value);
                                   setParamData("cp_enable", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_COMP_THRESHOLD:
+                              case PARAM_COMP_THRESHOLD:
                                   configureParamRange("cp_thresh", value, min, max, 0.5);
                                   setParamData("cp_thresh", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_COMP_MAKE_UP:
+                              case PARAM_COMP_MAKE_UP:
                                   configureParamRange("cp_gain", value, min, max);
                                   setParamData("cp_gain", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_COMP_ATTACK:
+                              case PARAM_COMP_ATTACK:
                                   configureParamRange("cp_attack", value, min, max);
                                   setParamData("cp_attack", parseInt(key));
                                   break;
 
+                              case PARAM_COMP_RELEASE:
+                                  configureParamRange("cp_release", value, min, max);
+                                  setParamData("cp_release", parseInt(key));
+
+                              case PARAM_COMP_RATIO:
+                                  configureParamRange("cp_ratio", value, min, max);
+                                  setParamData("cp_ratio", parseInt(key));
+
+                            // overdrive
+                              case PARAM_OVERDRIVE_ENABLE:
+                                  configureParamSwitch("ov_enable", value);
+                                  setParamData("ov_enable", parseInt(key));
+                                  break;
+
+                              case PARAM_OVERDRIVE_DRIVE:
+                                  configureParamRange("ov_drive", value, min, max, 0.1);
+                                  setParamData("ov_drive", parseInt(key));
+                                  break;
+
+                              case PARAM_OVERDRIVE_LEVEL:
+                                  configureParamRange("ov_level", value, min, max, 0.1);
+                                  setParamData("ov_level", parseInt(key));
+                                  break;
+
+                              case PARAM_OVERDRIVE_TONE:
+                                  configureParamRange("ov_tone", value, min, max);
+                                  setParamData("ov_tone", parseInt(key));
+                                  break;
+
                               // EQ
-                              case TONEX_PARAM_EQ_POST:
-                                  configureParamSwitch("eq_post", value);
-                                  setParamData("eq_post", parseInt(key));
+
+                              case PARAM_AMP_BASS:
+                                  configureParamRange("am_bass", value, min, max, 0.1);
+                                  setParamData("am_bass", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_EQ_BASS:
-                                  configureParamRange("eq_bass", value, min, max, 0.1);
-                                  setParamData("eq_bass", parseInt(key));
+                              case PARAM_AMP_MID:
+                                  configureParamRange("am_mid", value, min, max, 0.1);
+                                  setParamData("am_mid", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_EQ_BASS_FREQ:
-                                  configureParamRange("eq_bassf", value, min, max, 15);
-                                  setParamData("eq_bassf", parseInt(key));
-                                  break;
-
-                              case TONEX_PARAM_EQ_MID:
-                                  configureParamRange("eq_mid", value, min, max, 0.1);
-                                  setParamData("eq_mid", parseInt(key));
-                                  break;
-
-                              case TONEX_PARAM_EQ_MIDQ:
-                                  configureParamRange("eq_midq", value, min, max, 0.05);
-                                  setParamData("eq_midq", parseInt(key));
-                                  break;
-
-                              case TONEX_PARAM_EQ_MID_FREQ:
-                                  configureParamRange("eq_midf", value, min, max, 50);
-                                  setParamData("eq_midf", parseInt(key));
-                                  break;
-
-                              case TONEX_PARAM_EQ_TREBLE:
-                                  configureParamRange("eq_treble", value, min, max, 0.1);
-                                  setParamData("eq_treble", parseInt(key));
-                                  break;
-
-                              case TONEX_PARAM_EQ_TREBLE_FREQ:
-                                  configureParamRange("eq_treblef", value, min, max, 100);
-                                  setParamData("eq_treblef", parseInt(key));
+                              case PARAM_AMP_TREBLE:
+                                  configureParamRange("am_treble", value, min, max, 0.1);
+                                  setParamData("am_treble", parseInt(key));
                                   break;
 
                               //Model and VIR params
-                              case TONEX_PARAM_MODEL_AMP_ENABLE:
+
+                              case GLOBAL_AMP_BYPASS:
                                   configureParamSwitch("am_ampen", value);
                                   setParamData("am_ampen", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_MODEL_GAIN:
+                              case PARAM_MODEL_GAIN:
                                   configureParamRange("am_gain", value, min, max, 0.1);
                                   setParamData("am_gain", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_MODEL_VOLUME:
+                              case PARAM_MODEL_VOLUME:
                                   configureParamRange("am_volume", value, min, max, 0.1);
                                   setParamData("am_volume", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_MODEX_MIX:
-                                  configureParamRange("am_mix", value, min, max);
-                                  setParamData("am_mix", parseInt(key));
+                              case PARAM_MODEL_INPUT:
+                                  configureParamRange("am_input", value, min, max, 0.1);
+                                  setParamData("am_input", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_CABINET_TYPE:
-                                  configureParamSelect("am_cabtype", value);
-                                  setParamData("am_cabtype", parseInt(key));
-                                  break;
+                              /*
+                                                            case PARAM_MODEX_MIX:
+                                                                configureParamRange("am_mix", value, min, max);
+                                                                setParamData("am_mix", parseInt(key));
+                                                                break;
 
-                              case TONEX_PARAM_VIR_CABINET_MODEL:
-                                  break;
+                                                            case PARAM_CABINET_TYPE:
+                                                                configureParamSelect("am_cabtype", value);
+                                                                setParamData("am_cabtype", parseInt(key));
+                                                                break;
 
-                              case TONEX_PARAM_VIR_RESO:
-                                  break;
+                                                            case PARAM_VIR_CABINET_MODEL:
+                                                                break;
 
-                              case TONEX_PARAM_VIR_MIC_1:
-                                  break;
+                                                            case PARAM_VIR_RESO:
+                                                                break;
 
-                              case TONEX_PARAM_VIR_MIC_1_X:
-                                  break;
+                                                            case PARAM_VIR_MIC_1:
+                                                                break;
 
-                              case TONEX_PARAM_VIR_MIC_1_Z:
-                                  break;
+                                                            case PARAM_VIR_MIC_1_X:
+                                                                break;
 
-                              case TONEX_PARAM_VIR_MIC_2:
-                                  break;
+                                                            case PARAM_VIR_MIC_1_Z:
+                                                                break;
 
-                              case TONEX_PARAM_VIR_MIC_2_X:
-                                  break;
+                                                            case PARAM_VIR_MIC_2:
+                                                                break;
 
-                              case TONEX_PARAM_VIR_MIC_2_Z:
-                                  break;
+                                                            case PARAM_VIR_MIC_2_X:
+                                                                break;
 
-                              case TONEX_PARAM_VIR_BLEND:
-                                  break;
+                                                            case PARAM_VIR_MIC_2_Z:
+                                                                break;
 
-                              case TONEX_PARAM_MODEL_PRESENCE:
-                                  configureParamRange("am_presence", value, min, max, 0.1);
-                                  setParamData("am_presence", parseInt(key));
-                                  break;
+                                                            case PARAM_VIR_BLEND:
+                                                                break;
 
-                              case TONEX_PARAM_MODEL_DEPTH:
-                                  configureParamRange("am_depth", value, min, max, 0.1);
-                                  setParamData("am_depth", parseInt(key));
-                                  break;
-
+                              */
                               // Reverb
-                              case TONEX_PARAM_REVERB_POSITION:
-                                  configureParamSwitch("rv_post", value);
-                                  setParamData("rv_post", parseInt(key));
-                                  break;
 
-                              case TONEX_PARAM_REVERB_ENABLE:
+                              case PARAM_REVERB_ENABLE:
                                   configureParamSwitch("rv_enable", value);
                                   setParamData("rv_enable", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_REVERB_MODEL:
-                                  configureParamSelect("rv_model", value);
-                                  setParamData("rv_model", parseInt(key));
+                              case PARAM_REVERB_OUTMODE:
+                                  configureParamSwitch("rv_outmode", value);
+                                  setParamData("rv_outmode", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_REVERB_SPRING1_TIME:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_SPRING_1) {
-                                      configureParamRange("rv_time", value, min, max, 0.5);
-                                      setParamData("rv_time", parseInt(key));
-                                  }
+                              case PARAM_REVERB_SPRING_PREDELAY:
+                                  configureParamRange("rv_predelay", value, min, max, 10);
+                                  setParamData("rv_predelay", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_REVERB_SPRING1_PREDELAY:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_SPRING_1) {
-                                      configureParamRange("rv_predelay", value, min, max, 10);
-                                      setParamData("rv_predelay", parseInt(key));
-                                  }
+                              case PARAM_REVERB_SPRING_DAMPING:
+                                  configureParamRange("rv_damping", value, min, max);
+                                  setParamData("rv_damping", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_REVERB_SPRING1_COLOR:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_SPRING_1) {
-                                      configureParamRange("rv_color", value, min, max);
-                                      setParamData("rv_color", parseInt(key));
-                                  }
+                              case PARAM_REVERB_SPRING_DECAY:
+                                  configureParamRange("rv_decay", value, min, max);
+                                  setParamData("rv_decay", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_REVERB_SPRING1_MIX:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_SPRING_1) {
-                                      configureParamRange("rv_mix", value, min, max);
-                                      setParamData("rv_mix", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_REVERB_SPRING2_TIME:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_SPRING_2) {
-                                      configureParamRange("rv_time", value, min, max, 0.5);
-                                      setParamData("rv_time", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_REVERB_SPRING2_PREDELAY:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_SPRING_2) {
-                                      configureParamRange("rv_predelay", value, min, max, 10);
-                                      setParamData("rv_predelay", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_REVERB_SPRING2_COLOR:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_SPRING_2) {
-                                      configureParamRange("rv_color", value, min, max);
-                                      setParamData("rv_color", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_REVERB_SPRING2_MIX:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_SPRING_2) {
-                                      configureParamRange("rv_mix", value, min, max);
-                                      setParamData("rv_mix", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_REVERB_SPRING3_TIME:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_SPRING_3) {
-                                      configureParamRange("rv_time", value, min, max, 0.5);
-                                      setParamData("rv_time", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_REVERB_SPRING3_PREDELAY:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_SPRING_3) {
-                                      configureParamRange("rv_predelay", value, min, max, 10);
-                                      setParamData("rv_predelay", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_REVERB_SPRING3_COLOR:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_SPRING_3) {
-                                      configureParamRange("rv_color", value, min, max);
-                                      setParamData("rv_color", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_REVERB_SPRING3_MIX:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_SPRING_3) {
-                                      configureParamRange("rv_mix", value, min, max);
-                                      setParamData("rv_mix", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_REVERB_SPRING4_TIME:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_SPRING_4) {
-                                      configureParamRange("rv_time", value, min, max, 0.5);
-                                      setParamData("rv_time", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_REVERB_SPRING4_PREDELAY:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_SPRING_4) {
-                                      configureParamRange("rv_predelay", value, min, max, 10);
-                                      setParamData("rv_predelay", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_REVERB_SPRING4_COLOR:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_SPRING_4) {
-                                      configureParamRange("rv_color", value, min, max);
-                                      setParamData("rv_color", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_REVERB_SPRING4_MIX:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_SPRING_4) {
-                                      configureParamRange("rv_mix", value, min, max);
-                                      setParamData("rv_mix", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_REVERB_ROOM_TIME:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_ROOM) {
-                                      configureParamRange("rv_time", value, min, max, 0.5);
-                                      setParamData("rv_time", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_REVERB_ROOM_PREDELAY:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_ROOM) {
-                                      configureParamRange("rv_predelay", value, min, max, 10);
-                                      setParamData("rv_predelay", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_REVERB_ROOM_COLOR:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_ROOM) {
-                                      configureParamRange("rv_color", value, min, max);
-                                      setParamData("rv_color", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_REVERB_ROOM_MIX:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_ROOM) {
-                                      configureParamRange("rv_mix", value, min, max);
-                                      setParamData("rv_mix", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_REVERB_PLATE_TIME:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_PLATE) {
-                                      configureParamRange("rv_time", value, min, max, 0.5);
-                                      setParamData("rv_time", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_REVERB_PLATE_PREDELAY:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_PLATE) {
-                                      configureParamRange("rv_predelay", value, min, max, 10);
-                                      setParamData("rv_predelay", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_REVERB_PLATE_COLOR:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_PLATE) {
-                                      configureParamRange("rv_color", value, min, max);
-                                      setParamData("rv_color", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_REVERB_PLATE_MIX:
-                                  if (getSelectValue("rv_model") == TONEX_REVERB_PLATE) {
-                                      configureParamRange("rv_mix", value, min, max);
-                                      setParamData("rv_mix", parseInt(key));
-                                  }
+                              case PARAM_REVERB_SPRING_MIX:
+                                  configureParamRange("rv_mix", value, min, max);
+                                  setParamData("rv_mix", parseInt(key));
                                   break;
 
                               // Modulation
-                              case TONEX_PARAM_MODULATION_POST:
-                                  configureParamSwitch("mo_post", value);
-                                  setParamData("mo_post", parseInt(key));
-                                  break;
 
-                              case TONEX_PARAM_MODULATION_ENABLE:
+                              case PARAM_CHORUS_ENABLE:
                                   configureParamSwitch("mo_enable", value);
                                   setParamData("mo_enable", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_MODULATION_MODEL:
-                                  configureParamSelect("mo_model", value);
-                                  setParamData("mo_model", parseInt(key));
-
-                                  // set param labels
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_CHORUS) {
-                                      setParamLabel("mo_param1l", "Rate");
-                                      setParamLabel("mo_param2l", "Depth");
-                                      setParamLabel("mo_param3l", "Level");
-
-                                      setParamVisible("mo_param4", false);
-                                      setParamVisible("mo_param4l", false);
-                                  }
-                                  else if (getSelectValue("mo_model") == TONEX_MODULATION_TREMOLO) {
-                                      setParamLabel("mo_param1l", "Rate");
-                                      setParamLabel("mo_param2l", "Shape");
-                                      setParamLabel("mo_param3l", "Spread");
-                                      setParamLabel("mo_param4l", "Level");
-
-                                      setParamVisible("mo_param4", true);
-                                      setParamVisible("mo_param4l", true);
-                                  }
-                                  else if (getSelectValue("mo_model") == TONEX_MODULATION_PHASER) {
-                                      setParamLabel("mo_param1l", "Rate");
-                                      setParamLabel("mo_param2l", "Depth");
-                                      setParamLabel("mo_param3l", "Level");
-
-                                      setParamVisible("mo_param4", false);
-                                      setParamVisible("mo_param4l", false);
-                                  }
-                                  else if (getSelectValue("mo_model") == TONEX_MODULATION_FLANGER) {
-                                      setParamLabel("mo_param1l", "Rate");
-                                      setParamLabel("mo_param2l", "Depth");
-                                      setParamLabel("mo_param3l", "Feedback");
-                                      setParamLabel("mo_param4l", "Level");
-
-                                      setParamVisible("mo_param4", true);
-                                      setParamVisible("mo_param4l", true);
-                                  }
-                                  else if (getSelectValue("mo_model") == TONEX_MODULATION_ROTARY) {
-                                      setParamLabel("mo_param1l", "Speed");
-                                      setParamLabel("mo_param2l", "Radius");
-                                      setParamLabel("mo_param3l", "Spread");
-                                      setParamLabel("mo_param4l", "Level");
-
-                                      setParamVisible("mo_param4", true);
-                                      setParamVisible("mo_param4l", true);
-                                  }
+                              case PARAM_CHORUS_RATE:
+                                  configureParamRange("mo_rate", value, min, max, 1);
+                                  setParamData("mo_rate", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_MODULATION_CHORUS_SYNC:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_CHORUS) {
-                                      configureParamSwitch("mo_sync", value);
-                                      setParamData("mo_sync", parseInt(key));
-                                      showModTimeAndTimesign(value);
-                                  }
+                              case PARAM_CHORUS_DEPTH:
+                                  configureParamRange("mo_depth", value, min, max);
+                                  setParamData("mo_depth", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_MODULATION_CHORUS_TS:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_CHORUS) {
-                                      configureParamSelect("mo_timesign", value);
-                                      setParamData("mo_timesign", parseInt(key));
-                                  }
+                              case PARAM_CHORUS_DELAY:
+                                  configureParamRange("mo_delay", value, min, max, 0.1);
+                                  setParamData("mo_delay", parseInt(key));
                                   break;
+                              case PARAM_CHORUS_MIX:
+                                  configureParamRange("mo_mix", value, min, max);
+                                  setParamData("mo_mix", parseInt(key));
 
-                              case TONEX_PARAM_MODULATION_CHORUS_RATE:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_CHORUS) {
-                                      configureParamRange("mo_param1", value, min, max, 0.02);
-                                      setParamData("mo_param1", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_CHORUS_DEPTH:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_CHORUS) {
-                                      configureParamRange("mo_param2", value, min, max);
-                                      setParamData("mo_param2", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_CHORUS_LEVEL:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_CHORUS) {
-                                      configureParamRange("mo_param3", value, min, max, 0.1);
-                                      setParamData("mo_param3", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_TREMOLO_SYNC:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_TREMOLO) {
-                                      configureParamSwitch("mo_sync", value);
-                                      setParamData("mo_sync", parseInt(key));
-                                      showModTimeAndTimesign(value);
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_TREMOLO_TS:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_TREMOLO) {
-                                      configureParamSelect("mo_timesign", value);
-                                      setParamData("mo_timesign", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_TREMOLO_RATE:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_TREMOLO) {
-                                      configureParamRange("mo_param1", value, min, max, 0.1);
-                                      setParamData("mo_param1", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_TREMOLO_SHAPE:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_TREMOLO) {
-                                      configureParamRange("mo_param2", value, min, max, 0.1);
-                                      setParamData("mo_param2", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_TREMOLO_SPREAD:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_TREMOLO) {
-                                      configureParamRange("mo_param3", value, min, max);
-                                      setParamData("mo_param3", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_TREMOLO_LEVEL:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_TREMOLO) {
-                                      configureParamRange("mo_param4", value, min, max, 0.1);
-                                      setParamData("mo_param4", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_PHASER_SYNC:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_PHASER) {
-                                      configureParamSwitch("mo_sync", value);
-                                      setParamData("mo_sync", parseInt(key));
-                                      showModTimeAndTimesign(value);
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_PHASER_TS:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_PHASER) {
-                                      configureParamSelect("mo_timesign", value);
-                                      setParamData("mo_timesign", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_PHASER_RATE:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_PHASER) {
-                                      configureParamRange("mo_param1", value, min, max, 0.02);
-                                      setParamData("mo_param1", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_PHASER_DEPTH:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_PHASER) {
-                                      configureParamRange("mo_param2", value, min, max);
-                                      setParamData("mo_param2", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_PHASER_LEVEL:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_PHASER) {
-                                      configureParamRange("mo_param3", value, min, max, 0.1);
-                                      setParamData("mo_param3", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_FLANGER_SYNC:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_FLANGER) {
-                                      configureParamSwitch("mo_sync", value);
-                                      setParamData("mo_sync", parseInt(key));
-                                      showModTimeAndTimesign(value);
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_FLANGER_TS:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_FLANGER) {
-                                      configureParamSelect("mo_timesign", value);
-                                      setParamData("mo_timesign", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_FLANGER_RATE:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_FLANGER) {
-                                      configureParamRange("mo_param1", value, min, max, 0.02);
-                                      setParamData("mo_param1", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_FLANGER_DEPTH:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_FLANGER) {
-                                      configureParamRange("mo_param2", value, min, max);
-                                      setParamData("mo_param2", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_FLANGER_FEEDBACK:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_FLANGER) {
-                                      configureParamRange("mo_param3", value, min, max);
-                                      setParamData("mo_param3", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_FLANGER_LEVEL:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_FLANGER) {
-                                      configureParamRange("mo_param4", value, min, max, 0.1);
-                                      setParamData("mo_param4", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_ROTARY_SYNC:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_ROTARY) {
-                                      configureParamSwitch("mo_sync", value);
-                                      setParamData("mo_sync", parseInt(key));
-                                      showModTimeAndTimesign(value);
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_ROTARY_TS:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_ROTARY) {
-                                      configureParamSelect("mo_timesign", value);
-                                      setParamData("mo_timesign", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_ROTARY_SPEED:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_ROTARY) {
-                                      configureParamRange("mo_param1", value, min, max, 5);
-                                      setParamData("mo_param1", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_ROTARY_RADIUS:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_ROTARY) {
-                                      configureParamRange("mo_param2", value, min, max, 5);
-                                      setParamData("mo_param2", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_ROTARY_SPREAD:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_ROTARY) {
-                                      configureParamRange("mo_param3", value, min, max);
-                                      setParamData("mo_param3", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_MODULATION_ROTARY_LEVEL:
-                                  if (getSelectValue("mo_model") == TONEX_MODULATION_ROTARY) {
-                                      configureParamRange("mo_param4", value, min, max, 0.1);
-                                      setParamData("mo_param4", parseInt(key));
-                                  }
                                   break;
 
                               // Delay
-                              case TONEX_PARAM_DELAY_POST:
-                                  configureParamSwitch("dl_post", value);
-                                  setParamData("dl_post", parseInt(key));
-                                  break;
 
-                              case TONEX_PARAM_DELAY_ENABLE:
+                              case PARAM_DELAY_ENABLE:
                                   configureParamSwitch("dl_enable", value);
                                   setParamData("dl_enable", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_DELAY_MODEL:
-                                  configureParamSelect("dl_model", value);
-                                  setParamData("dl_model", parseInt(key));
+                              case PARAM_DELAY_DIGITAL_TIME:
+                                  configureParamRange("dl_time", value, min, max, 10);
+                                  setParamData("dl_time", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_DELAY_DIGITAL_SYNC:
-                                  if (getSelectValue("dl_model") == TONEX_DELAY_DIGITAL) {
-                                      configureParamSwitch("dl_sync", value);
-                                      setParamData("dl_sync", parseInt(key));
-                                      showDelayTimeAndTimesign(value);
-                                  }
+                              case PARAM_DELAY_DIGITAL_FEEDBACK:
+                                  configureParamRange("dl_feedback", value, min, max);
+                                  setParamData("dl_feedback", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_DELAY_DIGITAL_TS:
-                                  if (getSelectValue("dl_model") == TONEX_DELAY_DIGITAL) {
-                                      configureParamSelect("dl_timesign", value);
-                                      setParamData("dl_timesign", parseInt(key));
-                                  }
+
+                              case PARAM_DELAY_DIGITAL_MIX:
+                                  configureParamRange("dl_mix", value, min, max);
+                                  setParamData("dl_mix", parseInt(key));
                                   break;
 
-                              case TONEX_PARAM_DELAY_DIGITAL_TIME:
-                                  if (getSelectValue("dl_model") == TONEX_DELAY_DIGITAL) {
-                                      configureParamRange("dl_time", value, min, max, 10);
-                                      setParamData("dl_time", parseInt(key));
-                                  }
-                                  break;
 
-                              case TONEX_PARAM_DELAY_DIGITAL_FEEDBACK:
-                                  if (getSelectValue("dl_model") == TONEX_DELAY_DIGITAL) {
-                                      configureParamRange("dl_feedback", value, min, max);
-                                      setParamData("dl_feedback", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_DELAY_DIGITAL_MODE:
-                                  if (getSelectValue("dl_model") == TONEX_DELAY_DIGITAL) {
-                                      configureParamSwitch("dl_pingpong", value);
-                                      setParamData("dl_pingpong", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_DELAY_DIGITAL_MIX:
-                                  if (getSelectValue("dl_model") == TONEX_DELAY_DIGITAL) {
-                                      configureParamRange("dl_mix", value, min, max);
-                                      setParamData("dl_mix", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_DELAY_TAPE_SYNC:
-                                  if (getSelectValue("dl_model") == TONEX_DELAY_TAPE) {
-                                      configureParamSwitch("dl_sync", value);
-                                      setParamData("dl_sync", parseInt(key));
-                                      showDelayTimeAndTimesign(value);
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_DELAY_TAPE_TS:
-                                  if (getSelectValue("dl_model") == TONEX_DELAY_TAPE) {
-                                      configureParamSelect("dl_timesign", value);
-                                      setParamData("dl_timesign", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_DELAY_TAPE_TIME:
-                                  if (getSelectValue("dl_model") == TONEX_DELAY_TAPE) {
-                                      configureParamRange("dl_time", value, min, max, 10);
-                                      setParamData("dl_time", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_DELAY_TAPE_FEEDBACK:
-                                  if (getSelectValue("dl_model") == TONEX_DELAY_TAPE) {
-                                      configureParamRange("dl_feedback", value, min, max);
-                                      setParamData("dl_feedback", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_DELAY_TAPE_MODE:
-                                  if (getSelectValue("dl_model") == TONEX_DELAY_TAPE) {
-                                      configureParamSwitch("dl_pingpong", value);
-                                      setParamData("dl_pingpong", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_PARAM_DELAY_TAPE_MIX:
-                                  if (getSelectValue("dl_model") == TONEX_DELAY_TAPE) {
-                                      configureParamRange("dl_mix", value, min, max);
-                                      setParamData("dl_mix", parseInt(key));
-                                  }
-                                  break;
-
-                              case TONEX_GLOBAL_BPM:
+                              case GLOBAL_BPM:
                                   configureParamRange("gb_bpm", value, min, max);
                                   setParamData("gb_bpm", parseInt(key));
                                   break;
 
-                              case TONEX_GLOBAL_INPUT_TRIM:
-                                  configureParamRange("gb_trim", value, min, max, 0.1);
-                                  setParamData("gb_trim", parseInt(key));
-                                  break;
 
-                              case TONEX_GLOBAL_CABSIM_BYPASS:
+                              case PARAM_CABSIM_BYPASS:
                                   configureParamSwitch("gb_cabsim", value);
                                   setParamData("gb_cabsim", parseInt(key));
                                   break;
-
-                              case TONEX_GLOBAL_TEMPO_SOURCE:
-                                  configureParamSwitch("gb_tempos", value);
-                                  setParamData("gb_tempos", parseInt(key));
+                              case GLOBAL_DSP_BYPASS:
+                                  configureParamSwitch("gb_dspsim", value);
+                                  setParamData("gb_dspsim", parseInt(key));
                                   break;
 
-                              case TONEX_GLOBAL_TUNING_REFERENCE:
-                                  configureParamRange("gb_tref", value, min, max, 1);
-                                  setParamData("gb_tref", parseInt(key));
-                                  break;
+                              /*
+                                                            case GLOBAL_SET_TUNER:
+                                                                configureParamRange("gb_tref", value, min, max, 1);
+                                                                setParamData("gb_tref", parseInt(key));
+                                                                break;*/
                           }
                       }
                       break;
@@ -13750,8 +13206,6 @@
                       setParamValue("wifipassword", data['WIFI_PW']);
                       setParamValue("mdnsname", data['MDNS_NAME']);
 
-                      configureParamSelect("screenrot", data['SCREEN_ROT']);
-                      configureParamSelect("presetslot", data['PRESET_SLOT']);
 
 
                       setPresetOrder(data['PRESET_ORDER'], data['PRESET_COLORS']);
@@ -13761,6 +13215,7 @@
                   case 'GETPRESET':
                       configureParamSelect("set_preset", data['INDEX']);
                       break;
+
 
                   case 'GETPRESETNAMES':
                       // update the list to have the preset names
@@ -13772,6 +13227,21 @@
                           presetOrderElementName(element).innerHTML = name;
                       }
                       break;
+                  case 'GETPROFILE':
+                      configureParamSelect("set_profile", data['INDEX']);
+                      break;
+
+                  case 'GETPROFILENAMES':
+                      // update the list to have the preset names
+                      for (var index in data['PROFILES']) {
+                          let name = data['PROFILES'][index];
+                          document.getElementById("set_profile").options[index].text = name;
+
+                          //    var element = document.querySelector('[id^="profile-order-"][order_value="' + index + '"]');
+                          //    profileOrderElementName(element).innerHTML = name;
+                      }
+                      break;
+
               }
           }
 
@@ -13830,7 +13300,6 @@
 
                   var togglebypassen = 0;
 
-                  var looparounden = 0;
 
                   var midienabled = document.getElementById("midienabled").checked;
                   var midienableden = midienabled ? 1 : 0;
@@ -13840,8 +13309,6 @@
                   var btmidicc = document.getElementById("btmidicc").checked;
                   var btmidiccen = btmidicc ? 1 : 0;
 
-                  var screenrot = document.getElementById("screenrot").value;
-                  var presetslot = document.getElementById("presetslot").value;
 
                   sendWS({
                       "CMD": "SETCONFIG",
@@ -13856,8 +13323,6 @@
                       "S_MIDI_EN": midienableden,
                       "S_MIDI_CH": parseInt(midichannel),
                       "BT_MIDI_CC": btmidiccen,
-                      "SCREEN_ROT": parseInt(screenrot),
-                      "PRESET_SLOT": parseInt(presetslot),
                   });
 
                   setToast('Settings saved.<br>Rebooting now');
@@ -13897,6 +13362,18 @@
                   sendWS({
                       "CMD": "SETPRESET",
                       "PRESET": parseInt(preset_index)
+                  });
+              }
+          }
+          function onProfileChange() {
+              if (SocketConnected === 1) {
+                  // get values
+                  var profile_index = document.getElementById("set_profile").value;
+                  console.log('Profile change');
+
+                  sendWS({
+                      "CMD": "SETPROFILE",
+                      "PROFILE": parseInt(profile_index)
                   });
               }
           }
@@ -13961,6 +13438,70 @@
                   };
 
               };
+          }
+          async function LoadNAMProfile() {
+              // Crea una sola volta all'inizio del programma
+              const HEX_TABLE = Array.from({ length: 256 }, (_, i) => i.toString(16).padStart(2, '0'));
+
+
+
+                const fileInput = document.getElementById('NAMfileInput');
+                const file = fileInput.files[0];
+
+                if (!file) {
+                      alert('Seleziona prima un file!');
+                      return;
+                }
+
+                try {
+            // 1. Apre il popup del browser per scegliere il dispositivo USB
+
+                  // 3. Converte il file in un array di byte e lo invia
+                    const arrayBuffer = await file.arrayBuffer();
+                    // Stringa unica tutta attaccata: 
+                    const bytes = new Uint8Array(arrayBuffer);
+                    const hexArray = Array.from(bytes, byte => HEX_TABLE[byte]);
+                    const hexCompact = hexArray.join('');
+
+                    if (SocketConnected === 1) {
+                        sendWS({
+                            "CMD": "IMPORT_NAMB",
+                            "FILE_NAME": file.name,
+                            "LENGHT": file.size, //arrayBuffer
+                            "DATA": hexCompact
+                        });
+                  }
+
+                } catch (err) {
+                      console.error('Errore USB:', err);
+                }
+          }
+
+          async function LoadPresetFile() {
+                const fileInput = document.getElementById('PresetfileInput');
+                const file = fileInput.files[0];
+
+                if (!file) {
+                      alert('Seleziona prima un file!');
+                      return;
+                }
+
+                try {
+            // 1. Apre il popup del browser per scegliere il dispositivo USB
+
+                  // 3. Converte il file in un array di byte e lo invia
+                  const arrayBuffer = await file.arrayBuffer();
+                  if (SocketConnected === 1) {
+                        sendWS({
+                            "CMD": "LOADPRESET",
+                            "NAME": file,
+                            "VALUE": arrayBuffer, 
+                        });
+                  }
+
+                } catch (err) {
+                      console.error('Errore USB:', err);
+                }
           }
 
           // Tap tempo
@@ -14149,21 +13690,21 @@
               </div>
           </form>
       </nav>
+
       <div class="tab" id="MainMenu">
           <button class="tablinks" onclick="openTab(event, 'NoiseGate')" id="defaultOpen">Gate</button>
           <button class="tablinks" onclick="openTab(event, 'Compressor')">Comp</button>
-          <button class="tablinks" onclick="openTab(event, 'Equalisation')">EQ</button>
+          <button class="tablinks" onclick="openTab(event, 'Overdrive')">Overdrive</button>
           <button class="tablinks" onclick="openTab(event, 'Reverb')">Reverb</button>
-          <button class="tablinks" onclick="openTab(event, 'Modulation')">Mod</button>
           <button class="tablinks" onclick="openTab(event, 'Delay')">Delay</button>
           <button class="tablinks" onclick="openTab(event, 'Amplifier')">Amp</button>
+          <button class="tablinks" onclick="openTab(event, 'Chorus')">Mod</button>
           <button class="tablinks" onclick="openTab(event, 'Global')">Global</button>
           <button class="tablinks" onclick="openTab(event, 'Presets')">Presets</button>
-          <button class="tablinks" id ="btn-bt" onclick="openTab(event, 'Bluetooth')">BT</button>
-          <button class="tablinks" id ="btn-wifi" onclick="openTab(event, 'WiFi')">WiFi</button>
+          <button class="tablinks" id="btn-bt" onclick="openTab(event, 'Bluetooth')">BT</button>
+          <button class="tablinks" id="btn-wifi" onclick="openTab(event, 'WiFi')">WiFi</button>
           <button class="tablinks" onclick="openTab(event, 'Midi')">Midi</button>
-          <button class="tablinks" onclick="openTab(event, 'USB')">USB</button>
-          <button class="tablinks" onclick="openTab(event, 'Miscellaneous')">Misc</button>
+          <button class="tablinks" onclick="openTab(event, 'Memory')">Pedal Manag.</button>
           <button class="tablinks" onclick="openTab(event, 'Acknowledgements')">Ack</button>
       </div>
 
@@ -14179,12 +13720,6 @@
                                   <label class="form-check-label" for="ng_enable">Enable (midi: CC #ch 14 [0/127])</label>
                               </div>
                           </div>
-                          <div class="col">
-                              <div class="form-check form-switch">
-                                  <input class="form-check-input" data-index-number="dummy" onchange="onParamChange(event)" type="checkbox" role="switch" value="" id="ng_post">
-                                  <label class="form-check-label" for="ng_post">Post (midi: CC #ch 13 [0/127])</label>
-                              </div>
-                          </div>
                       </div>
                   </div>
                   <br>
@@ -14195,10 +13730,6 @@
                   <div class="container">
                       <label for="ng_release" class="form-label" unit="ms">Release</label>
                       <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="ng_release">
-                  </div>
-                  <div class="container">
-                      <label for="ng_depth" class="form-label" unit="dB">Depth</label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="ng_depth">
                   </div>
               </p>
           </div>
@@ -14216,12 +13747,6 @@
                                   <label class="form-check-label" for="cp_enable">Enable (midi: CC #ch 18 [0/127])</label>
                               </div>
                           </div>
-                          <div class="col">
-                              <div class="form-check form-switch">
-                                  <input class="form-check-input" data-index-number="dummy" onchange="onParamChange(event)" type="checkbox" role="switch" value="" id="cp_post">
-                                  <label class="form-check-label" for="cp_post">Post (midi: CC #ch 22 [0/127])</label>
-                              </div>
-                          </div>
                       </div>
                   </div>
                   <br>
@@ -14230,8 +13755,16 @@
                       <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="cp_thresh">
                   </div>
                   <div class="container">
+                      <label for="cp_ratio" class="form-label" unit="dB">Ratio </label>
+                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="cp_ratio">
+                  </div>
+                  <div class="container">
                       <label for="cp_attack" class="form-label" unit="ms">Attack </label>
                       <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="cp_attack">
+                  </div>
+                  <div class="container">
+                      <label for="cp_release" class="form-label" unit="ms">Release </label>
+                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="cp_release">
                   </div>
                   <div class="container">
                       <label for="cp_gain" class="form-label" unit="dB">Gain </label>
@@ -14241,90 +13774,60 @@
           </div>
       </div>
 
-      <div id="Equalisation" class="tabcontent">
+      <div id="Overdrive" class="tabcontent">
           <div class="col py-3 text-white">
-              <h5 class="selected_text">Equalisation</h5>
+              <h5 class="selected_text">Overdrive</h5>
               <p class="lead">
                   <div class="container">
                       <div class="row">
                           <div class="col">
                               <div class="form-check form-switch">
-                                  <input class="form-check-input" data-index-number="dummy" onchange="onParamChange(event)" type="checkbox" role="switch" value="" id="eq_post">
-                                  <label class="form-check-label" for="eq_post">Post  (midi: CC #ch 30 [0/127])</label>
-                              </div>
-                          </div>
-                          <div class="col">
-                              <div class="form-check">
+                                  <input class="form-check-input" data-index-number="dummy" onchange="onParamChange(event)" type="checkbox" role="switch" value="" id="ov_enable">
+                                  <label class="form-check-label" for="ov_enable">Enable (midi: CC #ch 40 [0/127])</label>
                               </div>
                           </div>
                       </div>
                   </div>
                   <br>
-
                   <div class="container">
-                      <label for="eq_bass" class="form-label" unit=" ">Bass</label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="eq_bass">
+                      <label for="ov_drive" class="form-label" unit="dB">Drive </label>
+                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="ov_drive">
                   </div>
                   <div class="container">
-                      <label for="eq_bassf" class="form-label" unit="Hz">Bass Freq</label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="eq_bassf">
+                      <label for="ov_tone" class="form-label" unit="Hz">Tone </label>
+                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="ov_tone">
                   </div>
                   <div class="container">
-                      <label for="eq_mid" class="form-label" unit=" ">Mid</label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="eq_mid">
-                  </div>
-                  <div class="container">
-                      <label for="eq_midf" class="form-label" unit="Hz">Mid Freq</label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="eq_midf">
-                  </div>
-                  <div class="container">
-                      <label for="eq_midq" class="form-label" unit=" ">Mid Q</label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="eq_midq">
-                  </div>
-                  <div class="container">
-                      <label for="eq_treble" class="form-label" unit=" ">Treble</label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="eq_treble">
-                  </div>
-                  <div class="container">
-                      <label for="eq_treblef" class="form-label" unit="Hz">Treble Freq</label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="eq_treblef">
+                      <label for="ov_level" class="form-label" unit="dB">Level </label>
+                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="ov_level">
                   </div>
               </p>
           </div>
       </div>
 
+
+
       <div id="Reverb" class="tabcontent">
           <div class="col py-3 text-white">
-              <h5 class="selected_text">Reverb</h5>
+              <h5 class="selected_text">Spring Reverb</h5>
               <p class="lead">
                   <div class="container">
                       <div class="row">
                           <div class="col">
                               <div class="form-check form-switch">
                                   <input class="form-check-input" data-index-number="dummy" onchange="onParamChange(event)" type="checkbox" role="switch" value="" id="rv_enable">
-                                  <label class="form-check-label" for="rv_enable">Enable (midi: CC #ch 75 [0/127]) </label>
+                                  <label class="form-check-label" for="rv_enable">Enable (midi: CC #ch 63 [0/127]) </label>
                               </div>
                           </div>
                           <div class="col">
                               <div class="form-check form-switch">
-                                  <input class="form-check-input" data-index-number="dummy" onchange="onParamChange(event)" type="checkbox" role="switch" value="" id="rv_post">
-                                  <label class="form-check-label" for="rv_post">Post  (midi: CC #ch 75 [0/127])</label>
+                                  <input class="form-check-input" data-index-number="dummy" onchange="onParamChange(event)" type="checkbox" role="switch" value="" id="rv_outmode">
+                                  <label class="form-check-label" for="rv_outmode">Stereo (midi: CC #ch 64 [0/127]) </label>
                               </div>
                           </div>
                       </div>
                   </div>
                   <br>
-                  <div class="container">
-                      <label class="form-check-label" for="rv_model">Model</label>
-                      <select class="form-select select_style" data-index-number="dummy" onchange="onParamChange(event)" id="rv_model">
-                          <option value="0" selected>Spring 1</option>
-                          <option value="1">Spring 2</option>
-                          <option value="2">Spring 3</option>
-                          <option value="3">Spring 4</option>
-                          <option value="4">Room</option>
-                          <option value="5">Plate</option>
-                      </select>
-                  </div>
                   <br>
                   <div class="container">
                       <label for="rv_mix" class="form-label" unit="%">Mix</label>
@@ -14339,17 +13842,21 @@
                       <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="rv_predelay">
                   </div>
                   <div class="container">
-                      <label for="rv_color" class="form-label" unit=" ">Color </label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="rv_color">
+                      <label for="rv_damping" class="form-label" unit="%">Damping </label>
+                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="rv_damping">
+                  </div>
+                  <div class="container">
+                      <label for="rv_decay" class="form-label" unit="ms">decay </label>
+                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="rv_decay">
                   </div>
 
               </p>
           </div>
       </div>
 
-      <div id="Modulation" class="tabcontent">
+      <div id="Chorus" class="tabcontent">
           <div class="col py-3 text-white">
-              <h5 class="selected_text">Modulation</h5>
+              <h5 class="selected_text">Chorus</h5>
               <p class="lead">
                   <div class="container">
                       <div class="row">
@@ -14359,87 +13866,25 @@
                                   <label class="form-check-label" for="mo_enable">Enable (midi: CC #ch 32 [0/127])</label>
                               </div>
                           </div>
-                          <div class="col">
-                              <div class="form-check form-switch">
-                                  <input class="form-check-input" data-index-number="dummy" onchange="onParamChange(event)" type="checkbox" role="switch" value="" id="mo_post">
-                                  <label class="form-check-label" for="mo_post">Post (midi: CC #ch 31 [0/127])</label>
-                              </div>
-                          </div>
                       </div>
                   </div>
                   <br>
-                  <div class="container">
-                      <div class="row">
-                          <div class="col">
-                              <div class="form-check form-switch">
-                                  <input class="form-check-input" data-index-number="dummy" onchange="onParamChange(event)" type="checkbox" role="switch" value="" id="mo_sync">
-                                  <label class="form-check-label" for="mo_sync" unit=" ">Sync </label>
-                              </div>
-                          </div>
-                          <div class="col">
-                              <div class="form-check form-switch">
-                              </div>
-                          </div>
-                      </div>
-                  </div>
                   <br>
                   <div class="container">
-                      <label class="form-check-label" for="mo_model">Model</label>
-                      <select class="form-select select_style" data-index-number="dummy" onchange="onParamChange(event)" id="mo_model">
-                          <option value="0" selected>Chorus</option>
-                          <option value="1">Tremolo</option>
-                          <option value="2">Phaser</option>
-                          <option value="3">Flanger</option>
-                          <option value="4">Rotary</option>
-                      </select>
-                  </div>
-                  <br>
-                  <div class="container">
-                      <label class="form-check-label" for="mo_timesign">Timesign</label>
-                      <select class="form-select select_style" data-index-number="dummy" onchange="onParamChange(event)" id="mo_timesign">
-                          <option value="0">1/32</option>
-                          <option value="1">1/32 D</option>
-                          <option value="2">1/32 T</option>
-                          <option value="3">1/16</option>
-                          <option value="4">1/16 D</option>
-                          <option value="5">1/16 T</option>
-                          <option value="6">1/8</option>
-                          <option value="7">1/8 D</option>
-                          <option value="8">1/8 T</option>
-                          <option value="9" selected>1/4</option>
-                          <option value="10">1/4 D</option>
-                          <option value="11">1/4 T</option>
-                          <option value="12">1/2</option>
-                          <option value="13">1/2 D</option>
-                          <option value="14">1/2 T</option>
-                          <option value="15">1/1</option>
-                          <option value="16">1/1 D</option>
-                          <option value="17">1/1 T</option>
-                      </select>
-                      <br>
+                      <label for="mo_rate" id="mo_ratel" class="form-label" unit="Hz*100">Rate</label>
+                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="mo_rate">
                   </div>
                   <div class="container">
-                      <div class="row">
-                          <div class="col">
-                              <label for="mo_param1" id="mo_param1l" class="form-label">Param1</label>
-                          </div>
-                          <div class="col">
-                              <div id="mo_indicator" class="mo-indicator user-select-none"></div>
-                          </div>
-                      </div>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="mo_param1">
+                      <label for="mo_depth" id="mo_param2l" class="form-label" unit="%">Depth</label>
+                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="mo_depth">
                   </div>
                   <div class="container">
-                      <label for="mo_param2" id="mo_param2l" class="form-label">Param2</label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="mo_param2">
+                      <label for="mo_delay" id="mo_param3l" class="form-label" unit="ms">Delay</label>
+                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="mo_delay">
                   </div>
                   <div class="container">
-                      <label for="mo_param3" id="mo_param3l" class="form-label">Param3</label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="mo_param3">
-                  </div>
-                  <div class="container">
-                      <label for="mo_param4" id="mo_param4l" class="form-label">Param4</label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="mo_param4">
+                      <label for="mo_mix" id="mo_param4l" class="form-label" unit="%">Mix</label>
+                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="mo_mix">
                   </div>
               </p>
           </div>
@@ -14447,7 +13892,7 @@
 
       <div id="Delay" class="tabcontent">
           <div class="col py-3 text-white">
-              <h5 class="selected_text">Delay</h5>
+              <h5 class="selected_text">Digital Delay</h5>
               <p class="lead">
                   <div class="container">
                       <div class="row">
@@ -14457,74 +13902,17 @@
                                   <label class="form-check-label" for="dl_enable">Enable (midi: CC #ch 2 [0/127])</label>
                               </div>
                           </div>
-                          <div class="col">
-                              <div class="form-check form-switch">
-                                  <input class="form-check-input" data-index-number="dummy" onchange="onParamChange(event)" type="checkbox" role="switch" value="" id="dl_post">
-                                  <label class="form-check-label" for="dl_post">Post (midi: CC #ch 1 [0/127])</label>
-                              </div>
-                          </div>
                       </div>
                   </div>
                   <br>
-                  <div class="container">
-                      <div class="row">
-                          <div class="col">
-                              <div class="form-check form-switch">
-                                  <input class="form-check-input" data-index-number="dummy" onchange="onParamChange(event)" type="checkbox" role="switch" value="" id="dl_sync">
-                                  <label class="form-check-label" for="dl_sync">Sync(midi: CC #ch 4 [0/127])</label>
-                              </div>
-                          </div>
-                          <div class="col">
-                              <div class="form-check form-switch">
-                                  <input class="form-check-input" data-index-number="dummy" onchange="onParamChange(event)" type="checkbox" role="switch" value="" id="dl_pingpong">
-                                  <label class="form-check-label" for="dl_pingpong">PPng (midi: CC #ch 7 [0/127])</label>
-                              </div>
-                          </div>
-                      </div>
-                  </div>
-                  <br>
-                  <div class="container">
-                      <label class="form-check-label" for="rv_model">Model (midi: CC #ch 3 [0/64])</label>
-                      <select class="form-select select_style" data-index-number="dummy" onchange="onParamChange(event)" id="dl_model">
-                          <option value="0" selected>Digital</option>
-                          <option value="1">Tape</option>
-                      </select>
-                  </div>
                   <br>
                   <div class="container">
                       <div class="row">
                           <div class="col">
                               <label for="dl_time" class="form-label" unit="ms">Time</label>
                           </div>
-                          <div class="col">
-                              <div id="dl_indicator" class="dl-indicator user-select-none"></div>
-                          </div>
                       </div>
                       <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="dl_time">
-                  </div>
-                  <div class="container">
-                      <label class="form-check-label" for="dl_timesign">Timesign</label>
-                      <select class="form-select select_style" data-index-number="dummy" onchange="onParamChange(event)" id="dl_timesign">
-                          <option value="0">1/32</option>
-                          <option value="1">1/32 D</option>
-                          <option value="2">1/32 T</option>
-                          <option value="3">1/16</option>
-                          <option value="4">1/16 D</option>
-                          <option value="5">1/16 T</option>
-                          <option value="6">1/8</option>
-                          <option value="7">1/8 D</option>
-                          <option value="8">1/8 T</option>
-                          <option value="9" selected>1/4</option>
-                          <option value="10">1/4 D</option>
-                          <option value="11">1/4 T</option>
-                          <option value="12">1/2</option>
-                          <option value="13">1/2 D</option>
-                          <option value="14">1/2 T</option>
-                          <option value="15">1/1</option>
-                          <option value="16">1/1 D</option>
-                          <option value="17">1/1 T</option>
-                      </select>
-                      <br>
                   </div>
                   <div class="container">
                       <label for="dl_feedback" class="form-label" unit="%">Feedback</label>
@@ -14547,8 +13935,37 @@
                           <div class="col">
                               <div class="form-check form-switch">
                                   <input class="form-check-input" data-index-number="dummy" onchange="onParamChange(event)" type="checkbox" role="switch" value="" id="am_ampen">
-                                  <label class="form-check-label" for="am_ampen">Amp Enable</label>
+                                  <label class="form-check-label" for="am_ampen">Amp Bypass (midi: CC #ch 118 [0/127])</label>
                               </div>
+                          </div>
+                          <div class="col">
+                              <label class="form-check-label" for="set_profile">Amp Profile</label>
+                              <form class="form-inline text-white">
+                                  <div class="input-group">
+                                      <select class="form-select" id="set_profile" onchange="onProfileChange()" style="width: 290px; margin-right: 10px; padding-right: 40px; color:white; background: #1f1f1f;">
+                                          <option value="0" selected>1</option>
+                                          <option value="1">2</option>
+                                          <option value="2">3</option>
+                                          <option value="3">4</option>
+                                          <option value="4">5</option>
+                                          <option value="5">6</option>
+                                          <option value="6">7</option>
+                                          <option value="7">8</option>
+                                          <option value="8">9</option>
+                                          <option value="9">10</option>
+                                          <option value="10">11</option>
+                                          <option value="11">12</option>
+                                          <option value="12">13</option>
+                                          <option value="13">14</option>
+                                          <option value="14">15</option>
+                                          <option value="15">16</option>
+                                          <option value="16">17</option>
+                                          <option value="17">18</option>
+                                          <option value="18">19</option>
+                                          <option value="19">20</option>
+                                      </select>
+                                  </div>
+                              </form>
                           </div>
                       </div>
                   </div>
@@ -14562,27 +13979,32 @@
                       </select>
                   </div>
                   <br>
+
                   <div class="container">
-                      <label for="am_gain" class="form-label">Gain</label>
+                      <label for="am_input" class="form-label" unit="dB">Input</label>
+                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="am_input">
+                  </div>
+                  <div class="container">
+                      <label for="am_gain" class="form-label" unit="dB">Drive</label>
                       <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="am_gain">
                   </div>
                   <div class="container">
-                      <label for="am_volume" class="form-label">Volume</label>
+                      <label for="am_bass" class="form-label" unit="dB">Bass</label>
+                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="am_bass">
+                  </div>
+
+                  <div class="container">
+                      <label for="am_mid" class="form-label" unit="dB">Mid</label>
+                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="am_mid">
+                  </div>
+
+                  <div class="container">
+                      <label for="am_treble" class="form-label" unit="dB">Treble</label>
+                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="am_treble">
+                  </div>
+                  <div class="container">
+                      <label for="am_volume" class="form-label" unit="dB">Level</label>
                       <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="am_volume">
-                  </div>
-                  <div class="container">
-                      <label for="am_mix" class="form-label" unit="%">Mix</label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="am_mix">
-                  </div>
-
-                  <div class="container">
-                      <label for="am_presence" class="form-label">Presence</label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="am_presence">
-                  </div>
-
-                  <div class="container">
-                      <label for="am_depth" class="form-label">Depth</label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="am_depth">
                   </div>
               </p>
           </div>
@@ -14597,13 +14019,13 @@
                           <div class="col">
                               <div class="form-check form-switch">
                                   <input class="form-check-input" data-index-number="dummy" onchange="onParamChange(event)" type="checkbox" role="switch" value="" id="gb_cabsim">
-                                  <label class="form-check-label" for="gb_cabsim">Cab Bypass</label>
+                                  <label class="form-check-label" for="gb_cabsim">Cab Bypass (midi: CC #ch 117 [0/127])</label>
                               </div>
                           </div>
                           <div class="col">
                               <div class="form-check form-switch">
-                                  <input class="form-check-input" data-index-number="dummy" onchange="onParamChange(event)" type="checkbox" role="switch" value="" id="gb_tempos">
-                                  <label class="form-check-label" for="gb_tempos">Tempo Src</label>
+                                  <input class="form-check-input" data-index-number="dummy" onchange="onParamChange(event)" type="checkbox" role="switch" value="" id="gb_dspsim">
+                                  <label class="form-check-label" for="gb_dspsim">Effects Bypass (midi: CC #ch 119 [0/127])</label>
                               </div>
                           </div>
                       </div>
@@ -14617,10 +14039,6 @@
                   <div class="container">
                       <label for="gb_bpm" class="form-label">BPM</label>
                       <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="gb_bpm">
-                  </div>
-                  <div class="container">
-                      <label for="gb_trim" class="form-label" unit="dB">Input Trim</label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="gb_trim">
                   </div>
                   <div class="container">
                       <label for="gb_tref" class="form-label" unit="Hz">Tuning Reference</label>
@@ -14870,6 +14288,39 @@
           </div>
       </div>
 
+      <div id="Memory" class="tabcontent">
+          <div class="col py-3 text-white">
+              <h5 class="selected_text">Pedal Memory Manager</h5>
+              <div class="container">
+                  <div class="row">
+                      <div class="col">
+                          <div class="mb-3">
+                              <label for="NAMfileInput" class="form-label fw-bold">Select a NAM A2 profile</label>
+                              <input class="form-control" type="file" id="NAMfileInput" accept=".nam,.namb,.NAM,.NAMB">
+                          </div>
+                          <div>
+                              <button id="btnNAMSend" class="btn btn-success" onclick="LoadNAMProfile()">Load on Pedal</button>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+          <div class="container">
+              <div class="row">
+                  <div class="col">
+                      <div class="mb-3">
+                          <label for="PresetfileInput" class="form-label fw-bold">Select a .json preset</label>
+                          <input class="form-control" type="file" id="PresetfileInput" accept=".json,.JSON">
+                      </div>
+                      <div>
+                          <button id="btnPresetSend" class="btn btn-success" onclick="LoadPresetFile()">Load on Pedal</button>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+
       <div id="WiFi" class="tabcontent">
           <div class="col py-3 text-white">
               <h5 class="selected_text">WiFi</h5>
@@ -14920,53 +14371,17 @@
       </div>
 
 
-      <div id="USB" class="tabcontent">
-          <div class="col py-3 text-white">
-              <h5 class="selected_text">USB</h5>
-              <p class="lead">
-                  <br>
-                  <div class="container">
-                      <button type="button" onclick="initSerial()" class="btn btn-success">Connetti NAM via USB</button>
-                  </div>
-              </p>
-          </div>
-      </div>
-
-      <div id="Miscellaneous" class="tabcontent">
-          <div class="col py-3 text-white">
-              <h5 class="selected_text">Miscellaneous</h5>
-              <p class="lead">
-                  <br>
-                  <div class="container">
-                      <label class="form-check-label" for="screenrot">Screen Rotation</label>
-                      <select class="form-select select_style" id="screenrot">
-                          <option value="0" class="style6" selected>0 degrees</option>
-                          <option value="1" class="style6">180 degrees</option>
-                      </select>
-                  </div>
-                  <br>
-                  <div class="container">
-                      <label class="form-check-label" for="presetslot">Changing preset saves to slot:</label>
-                      <select class="form-select select_style" id="presetslot">
-                          <option value="3" class="style6" selected>Slot C (Stomp mode)</option>
-                      </select>
-                  </div>
-                  <br>
-                  <br>
-                  <div class="container">
-                      <button type="button" onclick="saveSettings()" class="btn btn-success">Save and Reboot</button>
-                  </div>
-              </p>
-          </div>
-      </div>
-
       <div id="Acknowledgements" class="tabcontent">
           <div class="col py-3 text-white">
               <h5 class="selected_text">Acknowledgements</h5>
               <p class="lead">
                   <label class="form-check-label">Original designed Hardware, firmware adapted starting from the work published in </label>
+                  <br>
                   <label class="form-check-label">https://github.com/dashersw/coyopedal</label>
-				  <label class="form-check-label">developmend details code and schematic diagrams in https://github.com/RiccardoC58/NAM_A2_for_ESP32S3</label>
+                  <br>
+                  <label class="form-check-label">developmend details code and schematic diagrams in</label>
+                  <br>
+                  <label class="form-check-label">https://github.com/RiccardoC58/NAM_A2_for_ESP32S3</label>
               </p>
           </div>
       </div>
@@ -15009,4 +14424,3 @@
 
   </body>
 </html>
-
