@@ -12786,6 +12786,7 @@
               sendWS({ "CMD": "GETPRESETNAMES" });
               sendWS({ "CMD": "GETPARAMS" });
               sendWS({ "CMD": "GETCONFIG" });
+
           }
 
           function onClose(event) {
@@ -12840,6 +12841,7 @@
           function onMessage(event) {
               var received_data = JSON.parse(event.data);
               //console.log(received_data);
+              document.getElementById("status_msg_label").innerText = "Connected";
               processReturnCmd(received_data);
           }
 
@@ -12922,19 +12924,7 @@
                           var max = data['PARAMS'][key]['Max'];
                           var value = data['PARAMS'][key]['Val'];
 
-                          /*   {
-                                 "presets": [{
-                                     "name": "Silver Lining", "profile": "volum-herbert-1-v30", "amp": [20, 40, -30, 10, -10, 20], "ampOn": true,
-                                     "blocks": [{ "block": "gate", "enabled": true, "params": [-640, 150, 0, 0, 0] },
-                                     { "block": "compressor", "enabled": true, "params": [-180, 30, 15, 200, 30] },
-                                     { "block": "overdrive", "enabled": false, "params": [200, 4000, 0, 0, 0] },
-                                     { "block": "reverb", "enabled": true, "params": [0, 22, 1800, 40, 15] },
-                                     { "block": "modulation", "enabled": false, "params": [8, 40, 16, 45, 0] },
-                                     { "block": "delay", "enabled": false, "params": [400, 25, 10, 0, 0] }
-                                     ]
-                                 }]
-                             }*/
-
+         
                           switch (parseInt(key)) {
 
                               case PARAM_NOISE_GATE_ENABLE:
@@ -13241,6 +13231,10 @@
                           //    profileOrderElementName(element).innerHTML = name;
                       }
                       break;
+                  case 'MESSAGE':
+                      // update the list to have the preset names
+                      document.getElementById("status_msg_label").innerText = data['DATA'];
+                      break;
 
               }
           }
@@ -13462,7 +13456,7 @@
                     const bytes = new Uint8Array(arrayBuffer);
                     const hexArray = Array.from(bytes, byte => HEX_TABLE[byte]);
                     const hexCompact = hexArray.join('');
-
+                    document.getElementById("status_msg_label").innerText = "Sending file data to Pedal... wait";
                     if (SocketConnected === 1) {
                         sendWS({
                             "CMD": "IMPORT_NAMB",
@@ -13663,6 +13657,8 @@
 
       <nav class="navbar navbar-dark bg-dark">
           <label style="margin-left: 10px; font-size: 30px; color:#FB9230;">NAM A2 Smart Pedal</label>
+          <label id="status_msg_label" style="font-size: 16px; color: white; background: #1f1f1f; padding: 5px; display: inline-block;">Wainting For connection</label>
+
           <form class="form-inline text-white">
               <div class="input-group">
                   <select class="form-select" id="set_preset" onchange="onPresetChange()" style="width: 290px; margin-right: 10px; padding-right: 40px; color:white; background: #1f1f1f;">
@@ -13871,7 +13867,7 @@
                   <br>
                   <br>
                   <div class="container">
-                      <label for="mo_rate" id="mo_ratel" class="form-label" unit="Hz*100">Rate</label>
+                      <label for="mo_rate" id="mo_ratel" class="form-label" unit="Hz/10">Rate</label>
                       <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="mo_rate">
                   </div>
                   <div class="container">
