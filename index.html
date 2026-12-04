@@ -12760,37 +12760,47 @@
 
           // Sostituisce initWebSocket() - Deve essere chiamata dal clic di un pulsante HTML!
 
-          async function initSerial() {
-              console.log('Trying to open a Serial connection…');
-              try {
-                  const serialAPI = (!isAndroid && 'serial' in navigator)
-                      ? navigator.serial
-                      : window.polyfillSerial;
+async function initSerial() {
+  alert('1. Tasto premuto! Android: ' + isAndroid);
 
-                  const options = isAndroid ? {
-                      filters: [
-                          { usbVendorId: 0x10C4 }, // CP2102 / CP2104
-                          { usbVendorId: 0x1A86 }, // CH340 / CH341 / CH9102
-                          { usbVendorId: 0x0403 }, // FTDI
-                          { usbVendorId: 0x303A }  // ESP32-S2 / S3 / C3
-                      ]
-                  } : {};
+  if (isAndroid && !window.polyfillSerial) {
+    alert('2. ERRORE: Polyfill non caricato!');
+    return;
+  }
 
-                  port = await serialAPI.requestPort(options);
-                  await port.open({ baudRate: 19200 });
+  try {
+    alert('3. Sto per aprire la finestra USB...');
+    const serialAPI = (!isAndroid && 'serial' in navigator) 
+      ? navigator.serial 
+      : window.polyfillSerial;
 
-                  const textEncoder = new TextEncoderStream();
-                  textEncoder.readable.pipeTo(port.writable);
-                  writer = textEncoder.writable.getWriter();
+    const options = isAndroid ? {
+      filters: [
+        { usbVendorId: 0x0403 }, // FTDI
+        { usbVendorId: 0x10C4 }, // CP2102
+        { usbVendorId: 0x1A86 }, // CH340
+        { usbVendorId: 0x303A }  // ESP32-S3/C3
+      ]
+    } : {};
 
-                  readSerialLoop();
-                  onOpen();
+    port = await serialAPI.requestPort(options);
+    alert('4. Porta selezionata!');
+    
+    await port.open({ baudRate: 19200 });
 
-              } catch (err) {
-                  console.error('Errore connessione seriale:', err);
-                  onClose();
-              }
-          }
+    const textEncoder = new TextEncoderStream();
+    textEncoder.readable.pipeTo(port.writable);
+    writer = textEncoder.writable.getWriter();
+
+    readSerialLoop();
+    onOpen();
+
+  } catch (err) {
+    alert('ERRORE CATCH: ' + err.name + ' -> ' + err.message);
+    onClose();
+  }
+}
+
 
           function onOpen(event) {
               console.log('Connection opened');
