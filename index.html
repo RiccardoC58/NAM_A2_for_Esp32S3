@@ -12665,7 +12665,7 @@
           const PARAM_MODEX_MIX = 104;
           const PARAM_MODEL_INPUT = 105;
           const PARAM_MODEL_DEPTH = 107;
-          const PARAM_VIR_RESO = 108;
+          const PARAM_CABINET_MODEL = 108;
           const PARAM_VIR_MIC_1 = 109;
           const PARAM_VIR_MIC_1_X = 110;
           const PARAM_VIR_MIC_1_Z = 111;
@@ -12765,7 +12765,6 @@
           // Sostituisce initWebSocket() - Deve essere chiamata dal clic di un pulsante HTML!
 
 async function initSerial() {
-  alert('1. Tasto premuto! Android: ' + isAndroid);
 
   if (isAndroid && !window.polyfillSerial) {
     alert('2. ERRORE: Polyfill non caricato!');
@@ -12773,7 +12772,6 @@ async function initSerial() {
   }
 
   try {
-    alert('3. Sto per aprire la finestra USB...');
     const serialAPI = (!isAndroid && 'serial' in navigator) 
       ? navigator.serial 
       : window.polyfillSerial;
@@ -12788,9 +12786,8 @@ async function initSerial() {
     } : {};
 
     port = await serialAPI.requestPort(options);
-    alert('4. Porta selezionata!');
     
-    await port.open({ baudRate: 19200 });
+    await port.open({ baudRate: 38400 });
 
     const textEncoder = new TextEncoderStream();
     textEncoder.readable.pipeTo(port.writable);
@@ -12800,7 +12797,7 @@ async function initSerial() {
     onOpen();
 
   } catch (err) {
-    alert('ERRORE CATCH: ' + err.name + ' -> ' + err.message);
+    alert('ERROR CATCH: ' + err.name + ' -> ' + err.message);
     onClose();
   }
 }
@@ -13064,45 +13061,13 @@ async function initSerial() {
                                   setParamData("am_input", parseInt(key));
                                   break;
 
-                              /*
-                                                            case PARAM_MODEX_MIX:
-                                                                configureParamRange("am_mix", value, min, max);
-                                                                setParamData("am_mix", parseInt(key));
-                                                                break;
 
-                                                            case PARAM_CABINET_TYPE:
-                                                                configureParamSelect("am_cabtype", value);
-                                                                setParamData("am_cabtype", parseInt(key));
-                                                                break;
+                               case PARAM_CABINET_MODEL:
+                                       configureParamSelect("am_cabmodel", value);
+                                       setParamData("am_cabmodel", parseInt(key));
+                                       break;
 
-                                                            case PARAM_VIR_CABINET_MODEL:
-                                                                break;
 
-                                                            case PARAM_VIR_RESO:
-                                                                break;
-
-                                                            case PARAM_VIR_MIC_1:
-                                                                break;
-
-                                                            case PARAM_VIR_MIC_1_X:
-                                                                break;
-
-                                                            case PARAM_VIR_MIC_1_Z:
-                                                                break;
-
-                                                            case PARAM_VIR_MIC_2:
-                                                                break;
-
-                                                            case PARAM_VIR_MIC_2_X:
-                                                                break;
-
-                                                            case PARAM_VIR_MIC_2_Z:
-                                                                break;
-
-                                                            case PARAM_VIR_BLEND:
-                                                                break;
-
-                              */
                               // Reverb
 
                               case PARAM_REVERB_ENABLE:
@@ -13229,7 +13194,6 @@ async function initSerial() {
 
 
 
-                      setPresetOrder(data['PRESET_ORDER'], data['PRESET_COLORS']);
 
                       break;
 
@@ -13240,6 +13204,11 @@ async function initSerial() {
 
                   case 'GETPRESETNAMES':
                       // update the list to have the preset names
+                      for (let i = 0; i < 32; i++) {
+                          document.getElementById("set_preset").options[i].text = i+1;
+                          var element = document.querySelector('[id^="preset-order-"][order_value="' + i + '"]');
+                          presetOrderElementName(element).innerHTML = "";
+                      }
                       for (var index in data['PRESET_NAMES']) {
                           let name = data['PRESET_NAMES'][index];
                           document.getElementById("set_preset").options[index].text = name;
@@ -13252,8 +13221,13 @@ async function initSerial() {
                       configureParamSelect("set_profile", data['INDEX']);
                       break;
 
+                  case 'GETCABINET':
+                      configureParamSelect("set_cabinet", data['INDEX']);
+                      break;
+
+
                   case 'GETPROFILENAMES':
-                      // update the list to have the preset names
+                      // update the list to have the profile names
                       for (var index in data['PROFILES']) {
                           let name = data['PROFILES'][index];
                           document.getElementById("set_profile").options[index].text = name;
@@ -13263,7 +13237,7 @@ async function initSerial() {
                       }
                       break;
                   case 'MESSAGE':
-                      // update the list to have the preset names
+                      // display areturn messge
                       document.getElementById("status_msg_label").innerText = data['DATA'];
                       break;
 
@@ -13403,6 +13377,20 @@ async function initSerial() {
               }
           }
 
+          function onCabinetChange() {
+              if (SocketConnected === 1) {
+                  // get values
+                  var cabinet_index = document.getElementById("set_cabinet").value;
+                  console.log('cabinet change');
+
+                  sendWS({
+                      "CMD": "SETCABINET",
+                      "PROFILE": parseInt(cabinet_index)
+                  });
+              }
+          }
+
+
           function onParamChange(e) {
               console.log('Param changed');
               var param_index = e.target.getAttribute("data-indexnumber");
@@ -13502,12 +13490,11 @@ async function initSerial() {
               }
           }
 
-          async function LoadPresetFile() {
-              const fileInput = document.getElementById('PresetfileInput');
-              const file = fileInput.files[0];
+          async function AddPreset() {
+              const name = document.getElementById('presetNewName').value;
 
-              if (!file) {
-                  alert('Seleziona prima un file!');
+              if (name=="") {
+                  alert('New Preset Name missing');
                   return;
               }
 
@@ -13515,20 +13502,52 @@ async function initSerial() {
                   // 1. Apre il popup del browser per scegliere il dispositivo USB
 
                   // 3. Converte il file in un array di byte e lo invia
-                  const arrayBuffer = await file.arrayBuffer();
                   if (SocketConnected === 1) {
                       sendWS({
-                          "CMD": "LOADPRESET",
-                          "NAME": file,
-                          "VALUE": arrayBuffer,
+                          "CMD": "ADDPRESET",
+                          "NAME": name
                       });
                   }
 
               } catch (err) {
-                  console.error('Errore USB:', err);
+                  console.error('connection error:', err);
               }
           }
 
+          function presetOrderElementName(element) {
+              return element.children[0].children[0];
+          }
+
+          async function DeletePreset() {
+              const name = document.getElementById('presetNewName').value;
+
+              if (name == "") {
+                  alert('Preset Name missing');
+                  return;
+              }
+              presetList = document.getElementById('set_preset');
+              const index = Array.from(presetList.options).findIndex(
+                  (opzione) => opzione.text.trim().toLowerCase() === name.toLowerCase()
+              );
+              if (index == -1) {
+                  alert("Preset Name not Found");
+                  return;
+              }
+              try {
+                  // 1. Apre il popup del browser per scegliere il dispositivo USB
+
+                  // 3. Converte il file in un array di byte e lo invia
+                  if (SocketConnected === 1) {
+                      sendWS({
+                          "CMD": "DELETEPRESET",
+                          "INDEX": index
+                      });
+                  }
+
+              } catch (err) {
+                  console.error('connection error:', err);
+              }
+          }
           // Tap tempo
 
           function TapTempo() {
@@ -13645,37 +13664,7 @@ async function initSerial() {
               }, 100);
           }
 
-          // External footswitch control
-
-
-
-          function setPresetOrder(presetOrder, presetColors) {
-              var names = [];
-
-              for (i = 0; i < 20; i++) {
-                  var element = document.querySelector('[id^="preset-order-"][order_value="' + i + '"]');
-                  names.push(presetOrderElementName(element).innerHTML);
-              }
-
-              for (i = 0; i < 20; i++) {
-                  let value = presetOrder[i];
-                  let name = names[value];
-                  var element = document.getElementById(`preset-order-${i}`);
-                  element.setAttribute("order_value", value);
-                  presetOrderElementColor(element).style.color = presetColors[value];
-                  presetOrderElementName(element).innerHTML = name;
-              }
-
-          }
-
-
-          function presetOrderElementColor(element) {
-              return element.children[0].children[0];
-          }
-
-          function presetOrderElementName(element) {
-              return element.children[0].children[1];
-          }
+ 
 
 
       </script>
@@ -13688,7 +13677,7 @@ async function initSerial() {
 
       <nav class="navbar navbar-dark bg-dark">
           <label style="margin-left: 10px; font-size: 30px; color:#FB9230;">NAM A2 Smart Pedal</label>
-          <label id="status_msg_label" style="font-size: 16px; color: white; background: #1f1f1f; padding: 5px; display: inline-block;">Wainting For connection</label>
+          <label id="status_msg_label" style="font-size: 16px; color: white; background: #1f1f1f; padding: 5px; display: inline-block;">Waiting For connection</label>
 
           <form class="form-inline text-white">
               <div class="input-group">
@@ -13713,6 +13702,18 @@ async function initSerial() {
                       <option value="17">18</option>
                       <option value="18">19</option>
                       <option value="19">20</option>
+                      <option value="20">21</option>
+                      <option value="21">22</option>
+                      <option value="22">23</option>
+                      <option value="23">24</option>
+                      <option value="24">25</option>
+                      <option value="25">26</option>
+                      <option value="26">27</option>
+                      <option value="27">28</option>
+                      <option value="28">29</option>
+                      <option value="29">30</option>
+                      <option value="30">31</option>
+                      <option value="31">32</option>
                   </select>
               </div>
           </form>
@@ -13966,10 +13967,12 @@ async function initSerial() {
                               </div>
                           </div>
                           <div class="col">
-                              <label class="form-check-label" for="set_profile">Amp Profile</label>
+                              <label for="set_profile" style="float: right">Amp Profile</label>
+                          </div>
+                          <div class="col">
                               <form class="form-inline text-white">
                                   <div class="input-group">
-                                      <select class="form-select" id="set_profile" onchange="onProfileChange()" style="width: 290px; margin-right: 10px; padding-right: 40px; color:white; background: #1f1f1f;">
+                                      <select class="form-select" id="set_profile" onchange="onProfileChange()" style="width: 290px; margin-left: 10px; padding-right: 40px; color:white; background: #1f1f1f;">
                                           <option value="0" selected>1</option>
                                           <option value="1">2</option>
                                           <option value="2">3</option>
@@ -13995,43 +13998,54 @@ async function initSerial() {
                               </form>
                           </div>
                       </div>
-                  </div>
-                  <br>
-                  <div class="container">
-                      <label class="form-check-label" for="am_cabtype">Cabinet Type</label>
-                      <select class="form-select select_style" data-index-number="dummy" onchange="onParamChange(event)" id="am_cabtype">
-                          <option value="0" selected>Tone Model</option>
-                          <option value="1">VIR</option>
-                          <option value="2">Disabled</option>
-                      </select>
-                  </div>
-                  <br>
+                      <br>
+                      <div class="row">
+                          <div class="col">
+                              <div class="form-check form-switch">
+                                  <input class="form-check-input" data-index-number="dummy" onchange="onParamChange(event)" type="checkbox" role="switch" value="" id="gb_cabsim">
+                                  <label class="form-check-label" for="gb_cabsim">Cab Bypass (midi: CC #ch 117 [0/127])</label>
+                              </div>
+                          </div>
+                          <div class="col">
+                              <label for="am_cabmodel" style="float: right">Cabinet Model</label>
+                          </div>
+                          <div class="col">
+                              <select class="form-select select_style" data-index-number="dummy" onchange="onCabinetChange(event)" id="am_cabmodel">
+                                  <option value="0" selected>Celestion Vintage 30</option>
+                                  <option value="1">Celestion Rockdriver G12F-60</option>
+                                  <option value="2">Eminence DV-77</option>
+                              </select>
+                          </div>
+                      </div>
 
-                  <div class="container">
-                      <label for="am_input" class="form-label" unit="dB">Input</label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="am_input">
-                  </div>
-                  <div class="container">
-                      <label for="am_gain" class="form-label" unit="dB">Drive</label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="am_gain">
-                  </div>
-                  <div class="container">
-                      <label for="am_bass" class="form-label" unit="dB">Bass</label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="am_bass">
-                  </div>
+                      <br>
 
-                  <div class="container">
-                      <label for="am_mid" class="form-label" unit="dB">Mid</label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="am_mid">
-                  </div>
+                      <div class="container">
+                          <label for="am_input" class="form-label" unit="dB">Input</label>
+                          <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="am_input">
+                      </div>
+                      <div class="container">
+                          <label for="am_gain" class="form-label" unit="dB">Drive</label>
+                          <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="am_gain">
+                      </div>
+                      <div class="container">
+                          <label for="am_bass" class="form-label" unit="dB">Bass</label>
+                          <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="am_bass">
+                      </div>
 
-                  <div class="container">
-                      <label for="am_treble" class="form-label" unit="dB">Treble</label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="am_treble">
-                  </div>
-                  <div class="container">
-                      <label for="am_volume" class="form-label" unit="dB">Level</label>
-                      <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="am_volume">
+                      <div class="container">
+                          <label for="am_mid" class="form-label" unit="dB">Mid</label>
+                          <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="am_mid">
+                      </div>
+
+                      <div class="container">
+                          <label for="am_treble" class="form-label" unit="dB">Treble</label>
+                          <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="am_treble">
+                      </div>
+                      <div class="container">
+                          <label for="am_volume" class="form-label" unit="dB">Level</label>
+                          <input type="range" data-index-number="dummy" onchange="onParamChange(event)" class="form-range" id="am_volume">
+                      </div>
                   </div>
               </p>
           </div>
@@ -14043,12 +14057,6 @@ async function initSerial() {
               <p class="lead">
                   <div class="container">
                       <div class="row">
-                          <div class="col">
-                              <div class="form-check form-switch">
-                                  <input class="form-check-input" data-index-number="dummy" onchange="onParamChange(event)" type="checkbox" role="switch" value="" id="gb_cabsim">
-                                  <label class="form-check-label" for="gb_cabsim">Cab Bypass (midi: CC #ch 117 [0/127])</label>
-                              </div>
-                          </div>
                           <div class="col">
                               <div class="form-check form-switch">
                                   <input class="form-check-input" data-index-number="dummy" onchange="onParamChange(event)" type="checkbox" role="switch" value="" id="gb_dspsim">
@@ -14085,122 +14093,166 @@ async function initSerial() {
                           <div class="col-10" style="margin-left: 4px">
                               <div class="row" id="preset-order-0" order_value=0>
                                   <div class="col d-flex align-items-center preset-order-item">
-                                      <span>⬤</span>&nbsp;
                                       <span class="flex-grow-1">1</span>
-                                      <button class="btn btn-dark" style="opacity: 0%;" disabled>↑</button>
                                   </div>
                               </div>
                               <div class="row" id="preset-order-1" order_value=1>
                                   <div class="col d-flex align-items-center preset-order-item">
-                                      <span>⬤</span>&nbsp;
                                       <span class="p-0 m-0 flex-grow-1">2</span>
                                   </div>
                               </div>
                               <div class="row" id="preset-order-2" order_value=2>
                                   <div class="col d-flex align-items-center preset-order-item">
-                                      <span>⬤</span>&nbsp;
                                       <span class="p-0 m-0 flex-grow-1">3</span>
                                   </div>
                               </div>
                               <div class="row" id="preset-order-3" order_value=3>
                                   <div class="col d-flex align-items-center preset-order-item">
-                                      <span>⬤</span>&nbsp;
                                       <span class="p-0 m-0 flex-grow-1">4</span>
                                   </div>
                               </div>
                               <div class="row" id="preset-order-4" order_value=4>
                                   <div class="col d-flex align-items-center preset-order-item">
-                                      <span>⬤</span>&nbsp;
                                       <span class="p-0 m-0 flex-grow-1">5</span>
                                   </div>
                               </div>
                               <div class="row" id="preset-order-5" order_value=5>
                                   <div class="col d-flex align-items-center preset-order-item">
-                                      <span>⬤</span>&nbsp;
                                       <span class="p-0 m-0 flex-grow-1">6</span>
                                   </div>
                               </div>
                               <div class="row" id="preset-order-6" order_value=6>
                                   <div class="col d-flex align-items-center preset-order-item">
-                                      <span>⬤</span>&nbsp;
                                       <span class="p-0 m-0 flex-grow-1">7</span>
                                   </div>
                               </div>
                               <div class="row" id="preset-order-7" order_value=7>
                                   <div class="col d-flex align-items-center preset-order-item">
-                                      <span>⬤</span>&nbsp;
                                       <span class="p-0 m-0 flex-grow-1">8</span>
                                   </div>
                               </div>
                               <div class="row" id="preset-order-8" order_value=8>
                                   <div class="col d-flex align-items-center preset-order-item">
-                                      <span>⬤</span>&nbsp;
                                       <span class="p-0 m-0 flex-grow-1">9</span>
                                   </div>
                               </div>
                               <div class="row" id="preset-order-9" order_value=9>
                                   <div class="col d-flex align-items-center preset-order-item">
-                                      <span>⬤</span>&nbsp;
                                       <span class="p-0 m-0 flex-grow-1">10</span>
                                   </div>
                               </div>
                               <div class="row" id="preset-order-10" order_value=10>
                                   <div class="col d-flex align-items-center preset-order-item">
-                                      <span>⬤</span>&nbsp;
                                       <span class="p-0 m-0 flex-grow-1">11</span>
                                   </div>
                               </div>
                               <div class="row" id="preset-order-11" order_value=11>
                                   <div class="col d-flex align-items-center preset-order-item">
-                                      <span>⬤</span>&nbsp;
                                       <span class="p-0 m-0 flex-grow-1">12</span>
                                   </div>
                               </div>
                               <div class="row" id="preset-order-12" order_value=12>
                                   <div class="col d-flex align-items-center preset-order-item">
-                                      <span>⬤</span>&nbsp;
                                       <span class="p-0 m-0 flex-grow-1">13</span>
                                   </div>
                               </div>
                               <div class="row" id="preset-order-13" order_value=13>
                                   <div class="col d-flex align-items-center preset-order-item">
-                                      <span>⬤</span>&nbsp;
                                       <span class="p-0 m-0 flex-grow-1">14</span>
                                   </div>
                               </div>
                               <div class="row" id="preset-order-14" order_value=14>
                                   <div class="col d-flex align-items-center preset-order-item">
-                                      <span>⬤</span>&nbsp;
                                       <span class="p-0 m-0 flex-grow-1">15</span>
                                   </div>
                               </div>
                               <div class="row" id="preset-order-15" order_value=15>
                                   <div class="col d-flex align-items-center preset-order-item">
-                                      <span>⬤</span>&nbsp;
                                       <span class="p-0 m-0 flex-grow-1">16</span>
                                   </div>
                               </div>
                               <div class="row" id="preset-order-16" order_value=16>
                                   <div class="col d-flex align-items-center preset-order-item">
-                                      <span>⬤</span>&nbsp;
                                       <span class="p-0 m-0 flex-grow-1">17</span>
                                   </div>
                               </div>
                               <div class="row" id="preset-order-17" order_value=17>
                                   <div class="col d-flex align-items-center preset-order-item">
-                                      <span>⬤</span>&nbsp;
                                       <span class="p-0 m-0 flex-grow-1">18</span>
                                   </div>
                               </div>
                               <div class="row" id="preset-order-18" order_value=18>
                                   <div class="col d-flex align-items-center preset-order-item">
-                                      <span>⬤</span>&nbsp;
                                       <span class="p-0 m-0 flex-grow-1">19</span>
                                   </div>
                               </div>
                               <div class="row" id="preset-order-19" order_value=19>
                                   <div class="col d-flex align-items-center preset-order-item">
-                                      <span>⬤</span>&nbsp;
+                                      <span class="p-0 m-0 flex-grow-1">20</span>
+                                  </div>
+                              </div>
+                              <div class="row" id="preset-order-20" order_value=20>
+                                  <div class="col d-flex align-items-center preset-order-item">
+                                      <span class="p-0 m-0 flex-grow-1">20</span>
+                                  </div>
+                              </div>
+                              <div class="row" id="preset-order-21" order_value=21>
+                                  <div class="col d-flex align-items-center preset-order-item">
+                                      <span class="p-0 m-0 flex-grow-1">20</span>
+                                  </div>
+                              </div>
+                              <div class="row" id="preset-order-22" order_value=22>
+                                  <div class="col d-flex align-items-center preset-order-item">
+                                      <span class="p-0 m-0 flex-grow-1">20</span>
+                                  </div>
+                              </div>
+                              <div class="row" id="preset-order-23" order_value=23>
+                                  <div class="col d-flex align-items-center preset-order-item">
+                                      <span class="p-0 m-0 flex-grow-1">20</span>
+                                  </div>
+                              </div>
+                              <div class="row" id="preset-order-24" order_value=24>
+                                  <div class="col d-flex align-items-center preset-order-item">
+                                      <span class="p-0 m-0 flex-grow-1">20</span>
+                                  </div>
+                              </div>
+                              <div class="row" id="preset-order-25" order_value=25>
+                                  <div class="col d-flex align-items-center preset-order-item">
+                                      <span class="p-0 m-0 flex-grow-1">20</span>
+                                  </div>
+                              </div>
+                              <div class="row" id="preset-order-26" order_value=26>
+                                  <div class="col d-flex align-items-center preset-order-item">
+                                      <span class="p-0 m-0 flex-grow-1">20</span>
+                                  </div>
+                              </div>
+                              <div class="row" id="preset-order-27" order_value=27>
+                                  <div class="col d-flex align-items-center preset-order-item">
+                                      <span class="p-0 m-0 flex-grow-1">20</span>
+                                  </div>
+                              </div>
+                              <div class="row" id="preset-order-28" order_value=28>
+                                  <div class="col d-flex align-items-center preset-order-item">
+                                      <span class="p-0 m-0 flex-grow-1">20</span>
+                                  </div>
+                              </div>
+                              <div class="row" id="preset-order-29" order_value=29>
+                                  <div class="col d-flex align-items-center preset-order-item">
+                                      <span class="p-0 m-0 flex-grow-1">20</span>
+                                  </div>
+                              </div>
+                              <div class="row" id="preset-order-30" order_value=30>
+                                  <div class="col d-flex align-items-center preset-order-item">
+                                      <span class="p-0 m-0 flex-grow-1">20</span>
+                                  </div>
+                              </div>
+                              <div class="row" id="preset-order-31" order_value=31>
+                                  <div class="col d-flex align-items-center preset-order-item">
+                                      <span class="p-0 m-0 flex-grow-1">20</span>
+                                  </div>
+                              </div>
+                              <div class="row" id="preset-order-32" order_value=32>
+                                  <div class="col d-flex align-items-center preset-order-item">
                                       <span class="p-0 m-0 flex-grow-1">20</span>
                                   </div>
                               </div>
@@ -14320,30 +14372,41 @@ async function initSerial() {
               <h5 class="selected_text">Pedal Memory Manager</h5>
               <div class="container">
                   <div class="row">
+                      <label for="NAMfileInput" class="form-label fw-bold">Select a NAM A2 profile</label>
                       <div class="col">
                           <div class="mb-3">
-                              <label for="NAMfileInput" class="form-label fw-bold">Select a NAM A2 profile</label>
-                              <input class="form-control" type="file" id="NAMfileInput" accept=".nam,.namb,.NAM,.NAMB">
+                              <input class="form-control" type="file" id="NAMfileInput" accept=".namb,.NAMB">
                           </div>
+                      </div>
+                      <div class="col">
                           <div>
                               <button id="btnNAMSend" class="btn btn-success" onclick="LoadNAMProfile()">Load on Pedal</button>
                           </div>
                       </div>
                   </div>
               </div>
-          </div>
-
-          <div class="container">
-              <div class="row">
-                  <div class="col">
-                      <div class="mb-3">
-                          <label for="PresetfileInput" class="form-label fw-bold">Select a .json preset</label>
-                          <input class="form-control" type="file" id="PresetfileInput" accept=".json,.JSON">
+              <br>
+              <br>
+              <div class="container">
+                  <div class="row">
+                      <label class="form-check-label" for="presetNewName">Preset Name</label>
+                      <div class="col">
+                          <input type="text" id="presetNewName" name="presetNewName" class="form-control text_entry_style" maxlength="24" size="25" value="myPreset">
                       </div>
-                      <div>
-                          <button id="btnPresetSend" class="btn btn-success" onclick="LoadPresetFile()">Load on Pedal</button>
+                      <div class="col">
+                          <button id="btnPresetNew" class="btn btn-success" onclick="AddPreset()">Add as a New Preset</button>
+                      </div>
+                      <div class="col">
+                          <button id="btnPresetDelete" class="btn btn-success" onclick="DeletePreset()">Delete this Preset</button>
                       </div>
                   </div>
+                  <br>
+                  <br>
+<!--                  <div class="row">
+                      <div class="col">
+                          <button id="btnPresetUpdate" class="btn btn-success" onclick="UpdatePreset()">Save As Current Preset</button>
+                      </div>
+                  </div>-->
               </div>
           </div>
       </div>
@@ -14406,7 +14469,9 @@ async function initSerial() {
                   <br>
                   <label class="form-check-label">https://github.com/dashersw/coyopedal</label>
                   <br>
-                  <label class="form-check-label">developmend details code and schematic diagrams in</label>
+                  <br>
+                  <label class="form-check-label">developmend details, code and schematic diagrams in</label>
+                  <br>
                   <br>
                   <label class="form-check-label">https://github.com/RiccardoC58/NAM_A2_for_ESP32S3</label>
               </p>
