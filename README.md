@@ -1,4 +1,5 @@
 # NAM_A2_for_Esp32S3
 A NAM A2 full for esp32S3 (derived from coyopedal project)
+the index file is used to activate the GUI.
 
-Work in progress
+the whole project can be found in NAM_Pedal_v2 foloder
